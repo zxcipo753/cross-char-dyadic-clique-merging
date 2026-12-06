@@ -8,7 +8,7 @@ export CROSS_BUILD_DIR
 pinned=56a005855ea17e0b0958f73ec801ae140b0a1679
 actual=$(git -C "$cc_mathlib" rev-parse HEAD)
 test "$actual" = "$pinned"
-modules="FifthRank SixthCube SixthMerge SixthTerminal SixthMoment SixthFlags DyadicChoice Master SharpSupport OrderedMerge OrderedEnergy ExactEnergy SharpLog GroupSharp PrimeVectors SetAlgebra BoxFeatures SetSystems ExactFlags PrimePowers Consequences Extensions Witnesses CrossChar"
+modules="FifthRank SixthCube SixthMerge SixthTerminal SixthMoment SixthFlags DyadicChoice Master SharpSupport OrderedMerge OrderedEnergy ExactEnergy SharpLog LogTen GroupSharp PrimeVectors AffineCover SetAlgebra BoxFeatures SetSystems ExactFlags PrimePowers Consequences Extensions Witnesses CrossChar"
 log="$cc_out/build.log"
 lean --version > "$log"
 rg -q 'version 4\.35\.0' "$log"

@@ -154,18 +154,20 @@ void check_constants() {
     Count count=0;
     for(unsigned h=1;h<=128;++h) {
         unsigned L=std::bit_width(h);
-        std::vector<mpz_class> factors, group_factors;
-        for(int t=1;t<=32;t*=2) { factors.push_back(loss(h,t)); group_factors.push_back(4*t*t*loss(h*h,t)); }
+        std::vector<mpz_class> factors, group_factors, paired;
+        for(int t=1;t<=32;t*=2) { factors.push_back(loss(h,t)); group_factors.push_back(4*t*t*loss(h*h,t)); mpz_class pairs=1;for(int j=1;j<2*t;j+=2)pairs*=j; paired.push_back(pairs*power(h,t*(2*t-1))); }
         for(unsigned a=0;a<=256;++a) {
-            unsigned best=1000000, group_best=1000000;
+            unsigned best=1000000, group_best=1000000, pair_best=1000000;
             for(unsigned j=0;j<factors.size();++j) {
                 mpz_class rhs=factors[j]<<a;
                 unsigned exponent=unsigned(mpz_sizeinbase(rhs.get_mpz_t(),2)-1);
                 best=std::min(best,exponent/(1u<<j));
+                mpz_class pv=paired[j]<<a;pair_best=std::min(pair_best,unsigned(mpz_sizeinbase(pv.get_mpz_t(),2)-1)/(1u<<j));
                 if(j<5){mpz_class gr=group_factors[j]<<a;group_best=std::min(group_best,unsigned(mpz_sizeinbase(gr.get_mpz_t(),2)-1)/(1u<<j));}
             }
+            assert(pair_best*pair_best<=10*std::max(a,L)*L);
             assert(group_best*group_best<=196*std::max(a,L)*L);
-            assert(best*best<=14*std::max(a,L)*L); ++count;
+            assert(best*best<=10*std::max(a,L)*L); ++count;
         }
     }
     report("integer_log_grid",count);
@@ -195,6 +197,13 @@ void check_energies() {
             int energy=std::inner_product(freq.begin(),freq.end(),freq.begin(),0);
             int t=int(std::bit_ceil(unsigned(k)));
             assert(words*words<=(1<<b)*energy && energy<=loss(h,t)*words);
+            int base=0;
+            for(int j=0;j<8;++j){
+                int imbalance=3-2*std::popcount(unsigned(j));
+                int moment=1;for(int i=0;i<2*t;++i)moment*=imbalance;
+                base+=moment;
+            }
+            assert(energy*power(3,t-k)<=power(h,t*(2*t-1))*(base/8));
             if(k==1) assert(energy<=3*h);
             ++count;
         }
@@ -205,12 +214,12 @@ void check_special_constants() {
     Count count=0;
     for(unsigned d=0;d<=128;++d){
         unsigned L=std::bit_width(1+d*(d+1)/2);
-        assert(14*std::max(d,L)*L<=56*(d+1)*std::bit_width(d+1));
+        assert(10*std::max(d,L)*L<=20*(d+1)*std::bit_width(d+1));
         mpz_class width=0, b;
         for(unsigned i=0;i<=16;++i){
             mpz_bin_uiui(b.get_mpz_t(),d,i);width+=b;
             unsigned l=unsigned(mpz_sizeinbase(width.get_mpz_t(),2));
-            assert(14*std::max(d,l)*l<=14*(d+1)*(i*std::bit_width(d+1)+1));++count;
+            assert(10*std::max(d,l)*l<=10*(d+1)*(i*std::bit_width(d+1)+1));++count;
         }
     }
     report("specialized_constants",count);
@@ -243,6 +252,30 @@ void check_residues() {
             assert(kept==(p-1)*q+1);count+=kept;
         }
     report("crt_residues",count);
+}
+void check_basis_moments(){
+    Count count=0;
+    for(int n=1;n<=6;++n){
+        std::map<int,std::map<Row,Count>> walks;
+        for(int p:{0,2,3,5,7})walks[p][Row(n)]=1;
+        Count pairing=1, fac=1, size=1;
+        for(int t=1;t<=7;++t){
+            pairing*=2*t-1;fac*=t;size*=n;
+            std::map<int,Count> moments;
+            for(int p:{0,2,3,5,7}){
+                std::map<Row,Count> next;
+                for(auto const& [a,c]:walks[p])for(int i=0;i<n;++i){
+                    Row b=a; ++b[i];if(p)b[i]%=p;next[b]+=c;
+                }
+                walks[p]=std::move(next);
+                for(auto const& [a,c]:walks[p])moments[p]+=c*c;
+                ++count;
+            }
+            assert(moments[2]<=pairing*size && moments[0]<=fac*size);
+            for(auto [p,v]:moments){assert(v<=moments[2]);if(p>t)assert(v==moments[0]);}
+        }
+    }
+    report("basis_moments",count);
 }
 void check_witnesses() {
     Matrix base{{1,1,1},{1,-1,-1},{1,1,-1},{1,-1,1}};
@@ -283,15 +316,30 @@ void check_witnesses() {
     }
     report("projective_entries",n); n=0;
     for(int d:{2,3}) {
-        int size=d*d*d*d;
+        int width=2*d*d, size=d*d*d*d;
+        Matrix U(2*width,Row(2*width,1));
+        for(int l=0;l<width;++l)for(int r=0;r<width;++r){
+            int i=l/(d*d),j=r/(d*d);
+            Row left(4*d),right(4*d);
+            for(int k=0;k<2;++k){
+                int a=k==0?l%d:(l/d)%d, b=k==0?r%d:(r/d)%d;
+                left[(2*i+k)*d+a]=1;right[(2*k+j)*d+b]=1;
+            }
+            int dot=std::inner_product(left.begin(),left.end(),right.begin(),0);
+            U[l][width+r]=U[width+r][l]=dot;
+        }
+        assert(matrix_rank(U,2)<=8*d+2 && matrix_rank(U,3)<=8*d+2);
         for(int a=0;a<size;++a)for(int b=0;b<size;++b){
-            int x=a,y=b,seen=0;
-            for(int j=0;j<4;++j){seen+=x%d==y%d;x/=d;y/=d;}
-            assert((seen==4)==(a==b));++n;
+            int x=a,y=b;Row av(4),bv(4);
+            for(int k=0;k<4;++k){av[k]=x%d;bv[k]=y%d;x/=d;y/=d;}
+            int val=1;
+            for(int i=0;i<2;++i)for(int j=0;j<2;++j)
+                val*=U[i*d*d+av[2*i]+d*av[2*i+1]][width+j*d*d+bv[j]+d*bv[2+j]];
+            assert(val==(a==b));++n;
         }
     }
     report("merge_rank_entries",n);
 }
 int main() {
-    check_lucas();check_sets();check_exact_flags();check_boxes();check_constants();check_special_constants();check_prime_flags();check_residues();check_energies();check_witnesses();
+    check_lucas();check_sets();check_exact_flags();check_boxes();check_constants();check_special_constants();check_prime_flags();check_residues();check_energies();check_basis_moments();check_witnesses();
 }

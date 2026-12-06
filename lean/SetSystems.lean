@@ -75,10 +75,10 @@ theorem setSystemLog {I : Type*} [Fintype I] {n p : ℕ} [Fact p.Prime]
     (diag : ∀ i, (A i ∩ B i).card ≡ r i [MOD 2*p^e])
     (off : ∀ i j, i ≠ j → ¬ (A i ∩ B j).card ≡ r j [MOD 2*p^e]) :
     (Nat.log 2 (Fintype.card I))^2 ≤
-      14 * max n (bits (setWidth n (p^e-1))) * bits (setWidth n (p^e-1)) := by
+      10 * max n (bits (setWidth n (p^e-1))) * bits (setWidth n (p^e-1)) := by
   by_cases h : Fintype.card I = 0
   · simp [h]
-  exact capLog14 _ _ _ (fun a ↦ setSystemSize odd e r A B diag off a _ le_rfl (Nat.pos_of_ne_zero h))
+  exact capLog10 _ _ _ (fun a ↦ setSystemSize odd e r A B diag off a _ le_rfl (Nat.pos_of_ne_zero h))
 
 end
 end CrossChar

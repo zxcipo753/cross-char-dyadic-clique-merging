@@ -7,6 +7,7 @@ specialized_constants 2193
 exact_prime_entries 19628
 crt_residues 2786
 directed_energy_orders 16384
+basis_moments 210
 obstruction_entries 48
 reverse_obstruction_entries 48
 projective_entries 1020100

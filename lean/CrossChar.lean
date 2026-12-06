@@ -1,3 +1,4 @@
+import AffineCover
 import ExactEnergy
 import ExactFlags
 import GroupSharp
@@ -76,3 +77,8 @@ import Witnesses
 #print axioms CrossChar.Ordered.basisMoment
 #print axioms CrossChar.Ordered.energyZerosEq
 #print axioms CrossChar.Ordered.basisAll
+#print axioms CrossChar.affineFlagRank
+#print axioms CrossChar.linearCoverSize
+#print axioms CrossChar.crtCrossLog
+#print axioms CrossChar.capLog10
+#print axioms CrossChar.matrixLog10

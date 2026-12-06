@@ -31,7 +31,7 @@ theorem setSystemExplicit {I : Type*} [Fintype I] {n p : ℕ} [Fact p.Prime]
     (odd : p ≠ 2) (e : ℕ) (r : I → ℕ) (A B : I → Finset (Fin n))
     (diag : ∀ i, (A i ∩ B i).card ≡ r i [MOD 2*p^e])
     (off : ∀ i j, i ≠ j → ¬ (A i ∩ B j).card ≡ r j [MOD 2*p^e]) :
-    (Nat.log 2 (Fintype.card I))^2 ≤ 14*(n+1)*((p^e-1)*bits (n+1)+1) := by
+    (Nat.log 2 (Fintype.card I))^2 ≤ 10*(n+1)*((p^e-1)*bits (n+1)+1) := by
   let h := p^e-1
   have a := Nat.log_mono_right (b:=2) (setWidthBoolean n h)
   rw [Nat.log_pow (by decide)] at a
@@ -41,7 +41,7 @@ theorem setSystemExplicit {I : Type*} [Fintype I] {n p : ℕ} [Fact p.Prime]
   have b := Nat.log_mono_right (b:=2) po
   rw [Nat.log_pow (by decide)] at b
   apply (setSystemLog odd e r A B diag off).trans
-  change 14 * max n (Nat.log 2 (setWidth n h)+1) * (Nat.log 2 (setWidth n h)+1) ≤ _
+  change 10 * max n (Nat.log 2 (setWidth n h)+1) * (Nat.log 2 (setWidth n h)+1) ≤ _
   apply Nat.mul_le_mul
   · exact Nat.mul_le_mul_left _ (max_le (by omega) (by omega))
   · change _ ≤ h*bits (n+1)+1
@@ -50,25 +50,25 @@ theorem setSystemExplicit {I : Type*} [Fintype I] {n p : ℕ} [Fact p.Prime]
 
 theorem sixExplicit {I : Type*} [Fintype I] {d : ℕ} (u v : I → Fin d → ZMod 6)
     (diag : ∀ i, inner u v i i = 0) (off : ∀ i j, i ≠ j → inner u v i j ≠ 0) :
-    (Nat.log 2 (Fintype.card I))^2 ≤ 56*(d+1)*bits (d+1) := by
-  by_cases z : Fintype.card I=0
-  · simp [z]
-  let L := bits (d+1)
-  have Lp : 1 ≤ L := Nat.succ_pos _
-  have small : L ≤ d+1 := Nat.log_lt_self 2 (by omega : d+1 ≠ 0)
-  have w : primeWidth d 3 ≤ (d+1)^2 := by
-    simp only [primeWidth,Nat.reduceSub,Nat.multichoose_eq, Nat.choose_two_right]
-    have t : d+2-1 = d+1 := by omega
-    rw [t, Nat.add_sub_cancel]
-    nlinarith [Nat.div_mul_le_self ((d+1)*d) 2]
-  have f : primeWidth d 3 ≤ 2^(2*L) := by
-    rw [Nat.mul_comm 2 L,pow_mul]
-    exact w.trans (Nat.pow_le_pow_left (lePowBits _) 2)
-  have h := integerLog14 _ d (primeWidth d 3) (2*L) (by omega) f
-    (fun n ↦ twoPrimeSize (p:=3) (by decide) u v diag off n _ le_rfl (Nat.pos_of_ne_zero z))
-  apply h.trans
-  have m : max d (2*L) ≤ 2*(d+1) := max_le (by omega) (by omega)
-  calc _ ≤ 14*(2*(d+1))*(2*L) := by gcongr
+    (Nat.log 2 (Fintype.card I))^2 ≤ 20*(d+1)*bits (d+1) := by
+  let H := primeWidth d 3
+  have width : H = setWidth d 2 := by
+    simp only [H,primeWidth,Nat.reduceSub,Nat.multichoose_eq, setWidth, Finset.sum_range_succ,
+      Finset.sum_range_zero,Nat.choose_zero_right,Nat.choose_one_right]
+    rw [show d+2-1=d+1 by omega, Nat.choose_succ_succ d 1,Nat.choose_one_right]
+    simp only [show Nat.succ 1=2 from rfl]
+    omega
+  have h1 := Nat.log_mono_right (b:=2) (width ▸ setWidthBoolean d 2 : H ≤ 2^d)
+  rw [Nat.log_pow (by decide)] at h1
+  have h2 : H < 2^(2*bits (d+1)) := by
+    rw [width,Nat.mul_comm 2,pow_mul]
+    exact (setWidthPolynomial d 2).trans_lt (Nat.pow_lt_pow_left
+      (Nat.lt_pow_succ_log_self (by decide : 1<2) (d+1)) (by decide))
+  have h3 := (Nat.log_lt_of_lt_pow (by dsimp [H]; unfold primeWidth; omega : H ≠ 0) h2)
+  have small : max d (bits H) ≤ d+1 := max_le (Nat.le_succ _) (by unfold bits; omega)
+  have small2 : bits H ≤ 2*bits (d+1) := by unfold bits at *; omega
+  apply (sixLog u v diag off).trans
+  calc 10*max d (bits H)*bits H ≤ 10*(d+1)*(2*bits (d+1)) := by gcongr
        _ = _ := by ring
 
 theorem factorExists {I R : Type*} [Fintype I] [CommSemiring R] (M : Matrix I I R) :
@@ -83,7 +83,7 @@ def factorRank {I R : Type*} [Fintype I] [CommSemiring R] (M : Matrix I I R) : �
 
 theorem coDiagonalLog {I : Type*} [Fintype I] {p : ℕ} [Fact p.Prime] (odd : p ≠ 2)
     (M : Matrix I I (ZMod (2*p))) (diag : ∀ i, M i i = 0) (off : ∀ i j, i ≠ j → M i j ≠ 0) :
-    (Nat.log 2 (Fintype.card I))^2 ≤ 14*max (factorRank M) (bits (primeWidth (factorRank M) p))*
+    (Nat.log 2 (Fintype.card I))^2 ≤ 10*max (factorRank M) (bits (primeWidth (factorRank M) p))*
       bits (primeWidth (factorRank M) p) := by
   obtain ⟨u,v,h⟩ := Nat.find_spec (factorExists M)
   exact twoPrimeLog odd u v (fun i ↦ (h i i).symm.trans (diag i))

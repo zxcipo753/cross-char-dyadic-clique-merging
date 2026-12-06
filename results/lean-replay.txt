@@ -20,18 +20,26 @@ replaying OrderedMerge
 OrderedMerge exit 0
 replaying OrderedEnergy
 OrderedEnergy exit 0
+replaying ExactEnergy
+ExactEnergy exit 0
 replaying SharpLog
 SharpLog exit 0
+replaying LogTen
+LogTen exit 0
 replaying GroupSharp
 GroupSharp exit 0
 replaying PrimeVectors
 PrimeVectors exit 0
+replaying AffineCover
+AffineCover exit 0
 replaying SetAlgebra
 SetAlgebra exit 0
 replaying BoxFeatures
 BoxFeatures exit 0
 replaying SetSystems
 SetSystems exit 0
+replaying ExactFlags
+ExactFlags exit 0
 replaying PrimePowers
 PrimePowers exit 0
 replaying Consequences

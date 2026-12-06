@@ -97,7 +97,9 @@ def losses():
                 return t**(2*t)*h**comb(2*t,2)
             # bit_length yields the exact floor-logarithm of the whole RHS.
             g=min(((2**a*loss(t)).bit_length()-1)//t for t in orders)
-            assert g*g<=14*max(a,L)*L
+            assert g*g<=10*max(a,L)*L
+            pair_g=min(((2**a*prod(range(1,2*t,2))*h**comb(2*t,2)).bit_length()-1)//t for t in orders)
+            assert pair_g*pair_g<=10*max(a,L)*L
             old=min(((2**a*4*t*t*t**(2*t)*(h*h)**comb(2*t,2)).bit_length()-1)//t for t in orders[:5])
             assert old*old<=196*max(a,L)*L
             n+=1
@@ -129,6 +131,7 @@ def matrices():
             t=2**(k-1).bit_length()
             loss=t**(2*t)*h**comb(2*t,2)
             assert 3**(2*k)<=2**b*v and v<=loss*3**k
+            assert v*3**(t-k)<=h**comb(2*t,2)*energies((1,2,4))[t-1]
             if k==1: assert v<=3*h
             n+=1
     report('directed_energy_orders',n)
@@ -137,11 +140,11 @@ def special_constants():
     count=0
     for d in range(129):
         h=1+comb(d+1,2); L=h.bit_length()
-        assert 14*max(d,L)*L<=56*(d+1)*(d+1).bit_length()
+        assert 10*max(d,L)*L<=20*(d+1)*(d+1).bit_length()
         for degree in range(17):
             width=sum(comb(d,i) for i in range(degree+1))
             l=width.bit_length()
-            assert 14*max(d,l)*l<=14*(d+1)*(degree*(d+1).bit_length()+1)
+            assert 10*max(d,l)*l<=10*(d+1)*(degree*(d+1).bit_length()+1)
             count+=1
     report('specialized_constants',count)
 
@@ -167,6 +170,30 @@ def residue_checks():
                 assert all(v%p or (c-v)%q==0 for v in source)
                 count+=len(source)
     report('crt_residues',count)
+
+def basis_moments():
+    from math import factorial
+    def compositions(t,n):
+        if n==1:
+            yield (t,)
+        else:
+            for i in range(t+1):
+                for a in compositions(t-i,n-1): yield (i,)+a
+    count=0
+    for n in range(1,7):
+        for t in range(1,8):
+            moments={}
+            for q in (0,2,3,5,7):
+                bins=Counter()
+                for a in compositions(t,n):
+                    b=tuple(x%q for x in a) if q else a
+                    bins[b]+=factorial(t)//prod(factorial(x) for x in a)
+                moments[q]=sum(x*x for x in bins.values());count+=1
+            pairing=prod(range(1,2*t,2))
+            assert max(moments.values())==moments[2]<=pairing*n**t
+            assert all(moments[q]==moments[0] for q in (2,3,5,7) if q>t)
+            assert moments[0]<=factorial(t)*n**t
+    report('basis_moments',count)
 
 def witnesses():
     raw=((1,1,1),(1,2,2),(1,1,2),(1,2,1)); n=0
@@ -205,11 +232,21 @@ def witnesses():
     report('projective_entries',n)
     n=0
     for D in (2,3):
+        labels=[(i,a) for i in range(2) for a in product(range(D),repeat=2)]
+        left=[{(i,j,a[j]) for j in range(2)} for i,a in labels]
+        right=[{(i,j,a[i]) for i in range(2)} for j,a in labels]
+        cross=[[len(x&y) for y in right] for x in left]
+        size=len(labels)
+        U=[[1]*size+row for row in cross]+[list(col)+[1]*size for col in zip(*cross)]
+        assert rank(U,2)<=8*D+2 and rank(U,3)<=8*D+2
+        index={label:i for i,label in enumerate(labels)}
         choices=list(product(range(D),repeat=4))
         for a in choices:
+            ix=[index[(i,a[2*i:2*i+2])] for i in range(2)]
             for b in choices:
-                val=prod(int(a[2*i+j]==b[2*i+j]) for i in range(2) for j in range(2))
+                iy=[size+index[(j,(b[j],b[j+2]))] for j in range(2)]
+                val=prod(U[i][j] for i in ix for j in iy)
                 assert val==int(a==b);n+=1
     report('merge_rank_entries',n)
 if __name__=='__main__':
-    lucas();sets();exact_flags();boxes();losses();special_constants();prime_flags();residue_checks();matrices();witnesses()
+    lucas();sets();exact_flags();boxes();losses();special_constants();prime_flags();residue_checks();matrices();basis_moments();witnesses()

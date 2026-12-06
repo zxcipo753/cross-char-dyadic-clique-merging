@@ -1,4 +1,4 @@
-import SharpLog
+import LogTen
 
 namespace CrossChar
 open Finset Matrix MVSixth
@@ -97,10 +97,10 @@ theorem pqLog {I : Type*} [Fintype I] {p q d : ℕ} [Fact p.Prime] [Fact q.Prime
     (one : (S.filter (fun x ↦ reduce (dvd_mul_right p q) x = 0)).card ≤ 1)
     (u v : I → Fin d → ZMod (p*q)) (diag : ∀ i, inner u v i i = 0)
     (off : ∀ i j, i ≠ j → inner u v i j ∈ S) :
-    (Nat.log 2 (Fintype.card I))^2 ≤ 14 * max (Nat.clog 2 q * d) (bits (primeWidth d p)) * bits (primeWidth d p) := by
+    (Nat.log 2 (Fintype.card I))^2 ≤ 10 * max (Nat.clog 2 q * d) (bits (primeWidth d p)) * bits (primeWidth d p) := by
   by_cases e : Fintype.card I = 0
   · simp [e]
-  apply capLog14; intro n
+  apply capLog10; intro n
   apply (pqSize ne S nz one u v diag off n _ le_rfl (Nat.pos_of_ne_zero e)).trans
   apply Nat.mul_le_mul_right
   rw [pow_mul]
@@ -120,14 +120,14 @@ theorem twoPrimeSize {I : Type*} [Fintype I] {d p : ℕ} [Fact p.Prime]
 theorem twoPrimeLog {I : Type*} [Fintype I] {d p : ℕ} [Fact p.Prime]
     (odd : p ≠ 2) (u v : I → Fin d → ZMod (2*p)) (diag : ∀ i, inner u v i i = 0)
     (off : ∀ i j, i ≠ j → inner u v i j ≠ 0) :
-    (Nat.log 2 (Fintype.card I))^2 ≤ 14 * max d (bits (primeWidth d p)) * bits (primeWidth d p) := by
+    (Nat.log 2 (Fintype.card I))^2 ≤ 10 * max d (bits (primeWidth d p)) * bits (primeWidth d p) := by
   by_cases e : Fintype.card I = 0
   · simp [e]
-  exact capLog14 _ _ _ (fun n ↦ twoPrimeSize odd u v diag off n _ le_rfl (Nat.pos_of_ne_zero e))
+  exact capLog10 _ _ _ (fun n ↦ twoPrimeSize odd u v diag off n _ le_rfl (Nat.pos_of_ne_zero e))
 
 theorem sixLog {I : Type*} [Fintype I] {d : ℕ} (u v : I → Fin d → ZMod 6)
     (diag : ∀ i, inner u v i i = 0) (off : ∀ i j, i ≠ j → inner u v i j ≠ 0) :
-    (Nat.log 2 (Fintype.card I))^2 ≤ 14 * max d (bits (primeWidth d 3)) * bits (primeWidth d 3) :=
+    (Nat.log 2 (Fintype.card I))^2 ≤ 10 * max d (bits (primeWidth d 3)) * bits (primeWidth d 3) :=
   twoPrimeLog (p:=3) (by decide) u v diag off
 
 end

@@ -76,10 +76,10 @@ theorem twoPrimePowerLog {I : Type*} [Fintype I] {p d : ℕ} [Fact p.Prime] (odd
     (e : ℕ) (u v : I → Fin d → ZMod (2*p^e)) (diag : ∀ i, inner u v i i = 0)
     (off : ∀ i j, i ≠ j → inner u v i j ≠ 0) :
     (Nat.log 2 (Fintype.card I))^2 ≤
-      14 * max d (bits ((d+(p^e-1)).choose d)) * bits ((d+(p^e-1)).choose d) := by
+      10 * max d (bits ((d+(p^e-1)).choose d)) * bits ((d+(p^e-1)).choose d) := by
   by_cases z : Fintype.card I = 0
   · simp [z]
-  exact capLog14 _ _ _ (fun a ↦ twoPrimePowerSize odd e u v diag off a _ le_rfl (Nat.pos_of_ne_zero z))
+  exact capLog10 _ _ _ (fun a ↦ twoPrimePowerSize odd e u v diag off a _ le_rfl (Nat.pos_of_ne_zero z))
 
 end
 end CrossChar

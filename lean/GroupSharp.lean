@@ -1,4 +1,4 @@
-import SharpLog
+import LogTen
 
 namespace CrossChar
 open Finset Function Matrix MVSixth
@@ -56,10 +56,10 @@ theorem subgroupLog {I F D : Type*} [Fintype I] [Field F] [AddCommGroup D]
     (U : Matrix I I F) (z : I → I → D) (H : AddSubgroup (I → D)) [Finite H] (hH : ∀ i, z i ∈ H)
     (du : ∀ i, U i i ≠ 0) (dz : ∀ i, z i i ≠ 0)
     (co : ∀ i j, i ≠ j → U i j ≠ 0 → z i j = 0) :
-    (Nat.log 2 (Fintype.card I))^2 ≤ 14*max (Nat.clog 2 (Nat.card H)) (bits (U.rank^2)) * bits (U.rank^2) := by
+    (Nat.log 2 (Fintype.card I))^2 ≤ 10*max (Nat.clog 2 (Nat.card H)) (bits (U.rank^2)) * bits (U.rank^2) := by
   by_cases e : Fintype.card I = 0
   · simp [e]
-  apply capLog14; intro n
+  apply capLog10; intro n
   exact (subgroupSharpSize U z H hH du dz co n _ le_rfl (Nat.pos_of_ne_zero e)).trans
     (Nat.mul_le_mul_right _ (Nat.le_pow_clog (by decide) _))
 

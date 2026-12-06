@@ -9,19 +9,15 @@ theorem matrixLogCapacity {I F D : Type*} [Fintype I] [Field F] [Field D] [Finty
     (U : Matrix I I F) (Z : Matrix I I D) (du : ∀ i, U i i ≠ 0) (dz : ∀ i, Z i i ≠ 0)
     (co : ∀ i j, i ≠ j → U i j ≠ 0 → Z i j = 0) :
     (Nat.log 2 (Fintype.card I))^2 ≤
-      14*max (Nat.clog 2 ((Fintype.card D)^Z.rank)) (bits U.rank)*bits U.rank := by
-  by_cases e : Fintype.card I = 0
-  · simp [e]
-  apply capLog14; intro n
-  exact (Ordered.matrixSize U Z du dz co n _ le_rfl (Nat.pos_of_ne_zero e)).trans
-    (Nat.mul_le_mul_right _ (Nat.le_pow_clog (by decide) _))
+      10*max (Nat.clog 2 ((Fintype.card D)^Z.rank)) (bits U.rank)*bits U.rank :=
+  matrixLog10 U Z du dz co
 
 theorem twoFiniteLog {I F D : Type*} [Fintype I] [Field F] [Fintype F] [Field D] [Fintype D]
     (U : Matrix I I F) (Z : Matrix I I D) (du : ∀ i, U i i ≠ 0) (dz : ∀ i, Z i i ≠ 0)
     (co : ∀ i j, i ≠ j → U i j ≠ 0 → Z i j = 0) :
     (Nat.log 2 (Fintype.card I))^2 ≤ min
-      (14*max (Nat.clog 2 ((Fintype.card D)^Z.rank)) (bits U.rank)*bits U.rank)
-      (14*max (Nat.clog 2 ((Fintype.card F)^U.rank)) (bits Z.rank)*bits Z.rank) := by
+      (10*max (Nat.clog 2 ((Fintype.card D)^Z.rank)) (bits U.rank)*bits U.rank)
+      (10*max (Nat.clog 2 ((Fintype.card F)^U.rank)) (bits Z.rank)*bits Z.rank) := by
   refine le_min (matrixLogCapacity U Z du dz co) (matrixLogCapacity Z U dz du ?_)
   intro i j ne live
   by_contra nonzero
