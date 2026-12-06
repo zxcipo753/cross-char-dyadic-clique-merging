@@ -12,7 +12,7 @@ Theorem 1.1 bounds all labelled additive collisions of the test rows by the corr
 
 Theorem 1.2 counts distinct-label ordered cliques in one sum fibre. For arbitrary abelian-group test rows satisfying the directed support condition and $z_i=c-\phi(w_i)$, it gives $K^k\le |S_k(w)|(h+1)^{k^2}$ for every positive integer $k$. With $A=\log_2|H|$ and $L=\log_2(h+1)$, the resulting finite-group bound is $(\log_2K)^2\le(9/2)\max(A,L)L$. The same minimization gives the additive bound $(\log_2 K)^2\le4AL+L^2$, including $A=0$. Its integer-order coefficient tends to $4$ as $A/L$ grows. The rank is that of the original directed matrix.
 
-An unrestricted matching-vector family modulo six in dimension $d\ge1$ satisfies $(\log_2 K)^2\le8d\log_2(d+1)$. Theorem 3.3 also treats twice an odd prime power and endpoint-factorized residues. Theorem 3.4 and Proposition 3.5 give restricted-intersection bounds and exact fixed-residue ranks on the Boolean cube. Section 4 explains the distinction between a raw collision and one surviving endpoint normalization.
+An unrestricted matching-vector family modulo six in dimension $d\ge1$ satisfies $(\log_2 K)^2\le8d\log_2(d+1)$. Theorem 3.3 also treats twice an odd prime power and endpoint-factorized residues. Theorem 3.4 and Proposition 3.5 give restricted-intersection bounds and exact fixed-residue ranks on the Boolean cube. Theorem 3.7 bounds products of marking tests in the original vector coordinates. For each fixed odd prime power $P$, it gives $(\log_2 K)^2\le(3(P-1)+o(1))d\log_2 d$ modulo $2P$, with leading coefficient at most six modulo six. Corollary 3.8 sharpens the all-dimensions modulo-six coefficient to $63/8$. The same asymptotic coefficient as in Theorem 3.7 applies to the set pairs. For endpoint-factorized residues in a cyclic test group of order $Q$ coprime to $P$, the coefficient becomes $3(P-1)\log_2 Q$. This includes composite $Q$. Section 4 explains the distinction between a raw collision and one surviving endpoint normalization.
 
 ## Reproducing the mathematics and tables
 
@@ -26,7 +26,7 @@ From the repository root, run the two counters on all ten structured tables and 
 sh companion-mod6/replay.sh
 ```
 
-To check only the examples, integer-order estimates, and Table 1, run `python3 -B companion-mod6/src/check_examples.py`. To verify the archived source fingerprints, run the following commands from the repository root.
+To check only the examples, integer-order estimates, and Table 1, run `python3 -B companion-mod6/src/check_examples.py`. The product-rank, cyclic-test and finite-constant checks are in [check_products.py](companion-mod6/src/check_products.py). Run them with `python3 -B companion-mod6/src/check_products.py`. To verify the archived source fingerprints, run the following commands from the repository root.
 
 ```sh
 (cd lean && shasum -a 256 -c ../results/source-sha256.txt)

@@ -41,7 +41,7 @@ and Restricted Set Systems}
 \maketitle
 
 \begin{abstract}
-Let \(U\) and \(Z\) be matrices over fields \(F\) and \(D\), with nonzero diagonals and disjoint off-diagonal supports. We bound every labelled additive energy of the rows of \(Z\) in terms of the rank \(h\) of \(U\) and the energy of the coordinate vectors. The comparison is exact at rank one for power-of-two orders. Interleaving the two halves of a collision produces an ordered clique on which each signed multiplicity vanishes in the test field \(D\). A separate count of possible last labels gives \(K^k\le |S_k(w)|(h+1)^{k^2}\) at every integer order for affine images of elements \(w_i\) of an abelian group \(H\), with the original directed rank. For finite \(H\) this gives \((\log_2 K)^2\le(9/2)\max\{\log_2|H|,\log_2(h+1)\}\log_2(h+1)\). An additive rounding bound gives \((\log_2 K)^2\le8d\log_2(d+1)\) for unrestricted matching-vector families modulo six in dimension \(d\ge1\). The method also gives subexponential bounds modulo twice a fixed odd prime power and for restricted intersections of pairs of set families.
+Let \(U\) and \(Z\) be matrices over fields \(F\) and \(D\), with nonzero diagonals and disjoint off-diagonal supports. We bound every labelled additive energy of the rows of \(Z\) in terms of the rank \(h\) of \(U\) and the energy of the coordinate vectors. The comparison is exact at rank one for power-of-two orders. Interleaving the two halves of a collision produces an ordered clique on which each signed multiplicity vanishes in the test field \(D\). A separate count of possible last labels gives \(K^k\le |S_k(w)|(h+1)^{k^2}\) at every integer order for affine images of elements \(w_i\) of an abelian group \(H\), with the original directed rank. For finite \(H\) this gives \((\log_2 K)^2\le(9/2)\max\{\log_2|H|,\log_2(h+1)\}\log_2(h+1)\). An additive rounding bound gives \((\log_2 K)^2\le8d\log_2(d+1)\) for unrestricted matching-vector families modulo six in dimension \(d\ge1\). Products of marking tests in the original coordinates sharpen the uniform coefficient to \(63/8\) and the asymptotic coefficient to \(6\). This count also applies modulo twice a fixed odd prime power and to restricted intersections of set pairs.
 \end{abstract}
 
 {\small\noindent\textit{Keywords.} Matching-vector families, additive energy, modular intersections, matrix rank.\par
@@ -61,7 +61,7 @@ Return to the unrestricted family modulo \(6\). Its inner-product table gives tw
  U_{ij}=1-(M_{ij}\bmod 3)^2\quad\text{over }\F_3,\qquad
  Z_{ij}=1-(M_{ij}\bmod 2)\quad\text{over }\F_2.
 \]
-Both diagonals equal \(1\). If \(i\ne j\) and \(U_{ij}\ne0\), then \(M_{ij}=3\bmod6\), so \(Z_{ij}=0\). This covers all five nonzero residues. The ternary marking rank is at most \(1+\binom{d+1}{2}\), and the binary rows lie in a translate of a space of dimension at most \(d\). Optimizing the integer order gives \((\log_2 K)^2\le8d\log_2(d+1)\) for \(d\ge1\). A binomial coefficient detects divisibility by \(p^e\) in the same parity argument for modulus \(2p^e\) (Theorem~\ref{thm:mvf}).
+Both diagonals equal \(1\). A marked off-diagonal entry has \(M_{ij}=3\bmod6\), so \(Z_{ij}=0\). This covers all five nonzero residues. The ternary rank is at most \(1+\binom{d+1}{2}\), and the binary rows lie in an affine space of dimension at most \(d\). Thus \((\log K)^2\le8d\log(d+1)\) for \(d\ge1\). Theorem~\ref{thm:products} gives asymptotic coefficient \(6\), and Corollary~\ref{cor:uniform-six} gives uniform coefficient \(63/8\). For modulus \(2p^e\), a binomial coefficient detects divisibility by \(p^e\) (Theorem~\ref{thm:mvf}).
 
 \subsection{Labelled energies and family size}
 
@@ -453,7 +453,7 @@ For \(m=pq\), the three nonzero CRT pairs with coordinates in \(\{0,1\}\) are \(
 \]
 At \(m=511=7\cdot73\), Efremenko's three-query construction uses a three-monomial decoding polynomial for \(S=\{1,147,365\}\)~\cite[preprint, Example~3.7]{Efremenko2009}. These are the same three CRT pairs, so the family underlying that construction falls under part~\textup{(iii)}. The fourth inner-product residue is the diagonal zero. In the matching-vector code of block length \(m^d\), the decoding polynomial determines the number of queries~\cite{Efremenko2009,DGY2011}. The two-server private information retrieval construction of Dvir and Gopi further uses derivatives~\cite{DvirGopi2015}.
 
-\subsection{Restricted intersections on the Boolean cube}
+\subsection{Restricted intersections on the Boolean cube}\label{sec:setpairs}
 
 Suppose \(A_i,B_j\subseteq[n]\) and a column residue \(r_j\) is prescribed modulo \(2p^e\). Appending one coordinate to each incidence vector gives
 \[
@@ -532,6 +532,67 @@ A rank-\(d\) factorization supplies an unrestricted matching family in dimension
 
 Distinct rows in a co-diagonal factorization give \(N\le m^d\) over \(\Z/m\Z\). For co-triangle matrices modulo six, Grolmusz's Ramsey argument gives \(d\ge\log N/(2\log\log N)-2\). He credits Noga Alon with the improved bound and proof in Theorem~6~\cite[Theorems~5--6]{Grolmusz2000EJC}. For co-diagonal matrices and fixed \(m\), the general matching-vector estimate gives \(d=\Omega_m(\log N\log\log N)\)~\cite{BDL2014,GGMT2026}. Corollary~\ref{cor:codiag} strengthens this for \(m=2p^e\). For matching-vector codes over these moduli and over canonical fixed \(pq\), the same inversion gives \(d=\Omega_m((\log K)^2/\log\log K)\) in the block length \(m^d\). At \(m=6\) a gap remains between \eqref{eq:growing} and Grolmusz's construction~\cite{Grolmusz2000}.
 
+\subsection{Products of marking tests}
+
+In the last-label argument, a column of the matrix \(D\) is a product of \(j\) marking tests. The proof of Theorem~\ref{thm:direct} treats them as linear forms in \(h\) coordinates. For matching vectors all the tests are evaluated at the same \(d\)-dimensional vector. Counting the resulting functions in those coordinates reduces the leading constant.
+
+\begin{theorem}\label{thm:products}
+Fix an odd prime power \(P=p^e\), put \(s=P-1\), and let \(K\ge1\) be the size of an unrestricted matching-vector family modulo \(2P\) in dimension \(d\ge0\). Use the width \(w\) of Theorem~\ref{thm:mvf}\textup{(i)}. For \(k\ge1\) set \(b_k=\sum_{i=1}^{k-1}w^i\) and \(R_j=\min\{\binom{w+j-1}{j},\binom{d+sj}{sj}\}\). Then
+\[
+ K\le b_k+
+ \left(2^d w^{\binom k2}\prod_{j=1}^k jR_j\right)^{1/k}.
+\]
+Consequently, as \(d\to\infty\) with \(P\) fixed,
+\[
+ (\log K)^2\le (3s+o(1))d\log d .
+\]
+At modulus six the leading coefficient is at most \(6\). The set pairs of Theorem~\ref{thm:sets} satisfy the same asymptotic estimate with \(n\) in place of \(d\).
+
+More generally, let \(P=p^e\) be any prime power, put \(s=P-1\), and let \(Q\ge2\) be coprime to \(P\), with \(PQ\mid m\). For a matching family modulo \(m\) suppose that whenever \(i\ne j\) and \(P\mid M_{ij}\), one has \(M_{ij}=a_i c_j\bmod Q\), where \(a_i\) is a unit and \(c_j\ne0\bmod Q\). Both estimates hold with \(2^d\) replaced by \(Q^d\) and \(3s\) by \(3s\log Q\), for fixed \(P,Q\). Here \(w=w_{\rm prime}(d,p)\) for \(e=1\) and \(w=w_{\rm box}(d,P)\) otherwise.
+\end{theorem}
+
+\begin{proof}
+Use nonnegative representatives for the vectors. For a fixed ordered list of \(j\) row vectors \(u_1,\ldots,u_j\), the product of their zero-residue indicators at a column vector \(v\) is, by Lemma~\ref{lem:lucas}, the coefficient of \(X_1^s\cdots X_j^s\) in
+\[
+ \prod_{\ell=1}^j(1+X_\ell)^s
+ \prod_{r=1}^d(1+T_r)^{v_r},
+ \qquad 1+T_r=\prod_{\ell=1}^j(1+X_\ell)^{u_{\ell r}}
+ \quad\text{over }\F_p .
+\]
+Each \(T_r\) has zero constant term. In the binomial expansion only terms \(\prod_r T_r^{\alpha_r}\) with \(\sum_r\alpha_r\le sj\) can contribute to the indicated coefficient. Hence all these products of tests are linear combinations of the same \(\binom{d+sj}{sj}\) functions \(v\mapsto\prod_r\binom{v_r}{\alpha_r}\). This works for higher prime powers because the binomial coefficients are formed in the integers before reduction modulo \(p\).
+
+The matrix \(D\) in the proof of Theorem~\ref{thm:direct} therefore has rank at most \(R_j\), using also the homogeneous degree-\(j\) bound there. Each column has at most \(j\) nonzero entries, so a fixed sum admits at most \(jR_j\) last labels. Deleting them successively bounds each fibre by \(\prod_{j=1}^k jR_j\). There are at most \(2^d\) binary sums, while the clique lower bound in that proof gives at least \(w^{-\binom k2}(K-b_k)_+^k\) cliques. Combining the counts proves the finite inequality.
+
+For the asymptotic estimate choose \(k\sim\sqrt{4d/(3s\log d)}\). The elementary bound \(\binom{d+sj}{sj}\le(\mathrm e(d+sj)/(sj))^{sj}\) gives
+\[
+ \frac1k\sum_{j=1}^k\log(jR_j)
+ \le \frac{s(k+1)}2\log(d/k)+O_s(k+\log k)
+ = (s/4+o(1))k\log d .
+\]
+Indeed \(d+sk=O_s(d)\), \(\sum_{j\le k}j\log(k/j)=O(k^2)\) by \(\ln(k/j)\le k/j\), and \(\log k=(1/2+o(1))\log d\). Since \(\log w\le s\log d+O_s(1)\), the logarithm of the second summand in the finite inequality is at most
+\(d/k+(3s/4+o(1))k\log d=(\sqrt{3s}+o(1))\sqrt{d\log d}\).
+The first summand satisfies \(b_k\le(w+1)^{k-1}\), so its logarithm is at most \((2\sqrt{s/3}+o(1))\sqrt{d\log d}\). Taking the larger logarithm and adding one proves the claim. For the set pairs, the incidence-vector construction at the start of \S\ref{sec:setpairs} gives a matching family in dimension \(n+1\).
+
+For the general assertion, mark divisibility by \(P\) as before and use the affine test \(z_i(j)=c_j-\langle a_i^{-1}u_i,v_j\rangle\bmod Q\). It is nonzero on the diagonal and vanishes on every marked off-diagonal entry. The last-label argument only adds and subtracts in the test group, so it applies in \((\Z/Q\Z)^d\). In the preceding calculation replace \(d/k\) by \(d\log Q/k\) and choose \(k\sim\sqrt{4d\log Q/(3s\log d)}\).
+\end{proof}
+
+\begin{corollary}\label{cor:uniform-six}
+For every \(d\ge1\), an unrestricted matching-vector family modulo six satisfies
+\((\log K)^2\le(63/8)d\log(d+1)\).
+\end{corollary}
+\begin{proof}
+Write \(D=\log d\), \(w=1+\binom{d+1}{2}\), \(L=\log(w+1)\). For \(d=1,2\) use \(K\le4,16\). For \(3\le d<256\) the following finite integer calculation uses \(B(n)=\lfloor\log(n^{256})\rfloor\). For each \(d\) take the minimum of \(256d/j+j(B(w+1)+1)\) for \(1\le j\le16\), and call it \(v\). The largest \(v^2/(256dB(d+1))\) occurs at \(d=13\) and is less than \(773/100\). These are rational comparisons, reproduced in \texttt{check\_products.py}. Since \(256\log K\le v\), they suffice. For \(256\le d<2^{24}\), \(L^2\le4D^2\le d\) (equality in the latter inequality at \(256\), followed by monotonicity of \(D^2/d\)). Now \(L+1\le2\log(d+1)\) gives \(4dL+L^2\le8d\log(d+1)-3d\), as required since \(\log(d+1)\le24\).
+
+For \(D\ge24\) take \(t=\sqrt{d/(2D)}\ge500\), \(k=\lceil t\rceil\le501t/500\). We have \(d+2k\le2d\). Using \(R_j\le(\mathrm e d/j)^{2j}\) and \(\sum_{j\le k}j\log(k/j)\le k^2\log\mathrm e\), the logarithm of the second summand in Theorem~\ref{thm:products} is bounded by
+\[
+ d/k+(k-1)D+\log k+(k+1)(D-\log k+5)
+ =d/k+2kD-k\log k+5(k+1).
+\]
+Here \(\log w\le2D\) and \(3\log\mathrm e<5\). Since \(1+\log D\le D/4\) for \(D\ge24\), we have \(\log k\ge3D/8\) and \(5(k+1)\le kD/4\). Thus this logarithm is at most \(d/k+15kD/8\). Also \(\log b_k\le2kD\), since \(w+1\le d^2\). Taking the larger bound and adding one gives \(\log K\le(39/10)tD\), using \(d/k\le2tD\) and \(tD\ge500\). Its square is at most \((1521/200)dD<(63/8)d\log(d+1)\).
+\end{proof}
+
+For example, modulo \(30\) allow every residue not divisible by \(5\), together with \(10\) and \(25\). Both exceptional residues equal \(1\bmod3\), so \(P=5\), \(Q=3\) and \(a_i=c_j=1\) cover all \(26\) allowed off-diagonal residues. This example also follows by reducing the table modulo \(15\) in Theorem~\ref{thm:mvf}\textup{(ii)}.
+
 \section{Two obstructions to local collision arguments}\label{sec:witness}
 
 A four-label collision can disappear under endpoint normalization, and a fifth label can prevent normalization altogether. A different obstruction arises when one reads integer counts at a label in a modular collision.
@@ -581,7 +642,7 @@ computing the lower-left block over \(\F_2\) and using its \(0,1\) representativ
 \(M_{ij}=3(1-U_{ij})+4(1-V_{ij})\bmod6\) has diagonal zero and off-diagonal entries in \(\{1,3,4\}\). Taking row vectors \(M_{i,*}\) and column vectors the standard basis realizes \(M\) as an inner-product table.
 \end{proof}
 
-\clearpage
+\medskip
 In part~\textup{(ii)} every participating pivot detects equality modulo three, yet its integer counts differ by three. To describe the accompanying counts precisely, let \(z_i=V_{i,*}\) over \(\F_3\), \(R=\supp U\), and let \(\mu(g)\) be the number of pairs \((i,j)\) with \((j,i)\in R\) and \(z_i-z_j=g\). Ordered addition of \(k\) such differences gives \(Q_k(z,R)=\mu^{*k}(0)\), where \(*\) is convolution on the additive group of rows. For fixtures with additional test columns, the \(K\) active labels supply both indices of the mark, while the row differences retain every test column. For example, the six-slot construction uses \(18\) active labels and \(40\) columns. Table~\ref{tab:counts} gives the exact counts.
 
 \begin{table}[htbp]
@@ -599,22 +660,22 @@ Proposition~\ref{prop:witness}\textup{(ii)} & \texttt{allFive} & 20 & 185,070 & 
 \end{tabular}
 \end{table}
 
-\Needspace{19\baselineskip}
+\Needspace{6\baselineskip}
 \section{Formalization and computation}\label{sec:verif}
 
 The main Lean~4.35.0 archive proves the directed interleaving and the exact comparison \eqref{eq:energy} (\texttt{Ordered.basisAll}). It includes the prime-power indicator and Boolean-cube rank factorizations, affine covers, and the four-label witnesses at \(m=12,15,30\). For endpoint tests it proves the column-residue case at every exponent and the two-endpoint case at exponent one. With rounded integer logarithms, \texttt{capLog10} has coefficient \(10\), and \texttt{sixExplicit} gives \(20(d+1)\operatorname{bits}(d+1)\). The \href{https://github.com/zxcipo753/cross-char-dyadic-clique-merging/tree/5e08a02f9e1ce614e43a2e9bcc7fa8009da5a2e5/lean}{main sources} and their \href{https://github.com/zxcipo753/cross-char-dyadic-clique-merging/tree/5e08a02f9e1ce614e43a2e9bcc7fa8009da5a2e5/results}{kernel replay records} are preserved in the accompanying archive.
 
 The directory \texttt{companion-mod6} supplies the Lean sources and local dependencies for the twenty-label witness (\texttt{SixthWitness}), including its marks, ternary collision, integer pivot totals and binary independence. The seven witness declarations were checked with Lean~4.35.0. The binary inverse certificate sums the selected inverse rows by bitwise XOR. The values of \(Q_4,Q_5\) in Table~\ref{tab:counts} are finite counts, computed in Python and C++ from the same labelled matrices. The raw tables are also supplied for independent calculation.
 
-The coefficient \(9/2\) in Theorem~\ref{thm:direct} and the modulo-six coefficient \(8\) in \eqref{eq:six} follow from the analytic proof. The double-factorial moment bound, the shifted dyadic inequality and its scalar barrier, the growing-prime-power estimates, and the endpoint theorem for arbitrary \(e\) are proved in the text. The proofs of the five-label extension and the \(\Z/6\Z\) terminal counterexample are elementary coordinate calculations, also checked by the companion script.
+The coefficient \(9/2\) in Theorem~\ref{thm:direct} and the modulo-six coefficient \(8\) in \eqref{eq:six} follow from the analytic proof. Corollary~\ref{cor:uniform-six} uses an exact finite calculation for \(3\le d<256\). The product estimate in Theorem~\ref{thm:products}, the double-factorial moment bound, the shifted dyadic inequality and its scalar barrier, the growing-prime-power estimates, and the endpoint theorem for arbitrary \(e\) are proved in the text. The proofs of the five-label extension and the \(\Z/6\Z\) terminal counterexample are elementary coordinate calculations, also checked by the companion script.
 
 \section*{Author contributions and use of AI}
 
 Qian Peng and Peiwei Wu conceived the research program, posed the cross-characteristic matching-vector and restricted intersection problem, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, Lean~4 formalization, and manuscript drafting.
 
-\clearpage
+\Needspace{6\baselineskip}
 \begin{thebibliography}{99}
-\small\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+\small\linespread{.97}\selectfont\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
 
 \bibitem{ADLOS2025}
 D.~Aggarwal, P.~Dutta, Z.~Li, M.~Obremski, and S.~Saraogi.
