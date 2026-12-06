@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this preprint or accompanying formalization, please cite it as below."
+title: "Cross-Characteristic Dyadic Clique Merging: Subexponential Bounds for Composite-Modulus Matching-Vector Families and Restricted Set Systems"
+version: "1.0.0"
+date-released: "2026-12-06"
+authors:
+  - family-names: Peng
+    given-names: Qian
+    email: "qianpeng@student.unimelb.edu.au"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+license: MIT
+keywords:
+  - matching vector families
+  - composite modulus
+  - restricted set intersections
+  - co-diagonal matrices
+  - additive combinatorics
+  - locally decodable codes

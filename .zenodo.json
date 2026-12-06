@@ -1,0 +1,28 @@
+{
+  "title": "Cross-Characteristic Dyadic Clique Merging: Subexponential Bounds for Composite-Modulus Matching-Vector Families and Restricted Set Systems",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-06",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "We introduce ordered fibre rank-support with dyadic clique merging, an elementary two-field method bounding all higher-order additive energies and k-fold sumset growth in one characteristic using only the directed matrix rank of a disjoint-support compatibility flag in another characteristic, without Polynomial Freiman-Ruzsa (PFR) extraction. Tensor-power amplification removes the constant factor in the fibre support lemma, and an interleaved leaf ordering produces a triangular terminal matrix eliminating flag-rank squaring for arbitrary asymmetric matrices. For any field F, finite field D, and disjoint off-diagonal support matrices U in F^(I x I) and Z in D^(I x I) with nonzero diagonals, E_k(Z) <= (rank_F U)^(2t choose 2) t^(2t) K^k and (floor(log_2 K))^2 <= 14 max(ceil(log_2(|D|^(rank_D Z))), bits(rank_F U)) bits(rank_F U). As consequences: (1) every unrestricted modulo-2p^e matching-vector family in (Z/2p^e Z)^d satisfies log_2 K = O(sqrt((p^e - 1) d log(2 + d)) + (p^e - 1) log(2 + d)), with explicit unrestricted modulo-6 bound (floor(log_2 K))^2 <= 56 (d + 1) bits(d + 1); (2) modulo-p^e q families whose off-diagonal inner products divisible by p^e take at most one residue modulo q per column (or endpoint-factorized residues a_i c_j when e = 1, covering all canonical modulo-pq families) obey the same square-root-logarithmic scale; (3) arbitrary non-uniform, asymmetric modulo-2p^e restricted set-intersection families in 2^[n] satisfy (floor(log_2 K))^2 <= 14 (n + 1)((p^e - 1) bits(n + 1) + 1); and (4) every N x N co-diagonal matrix over Z/2p^e Z has factorization rank Omega_{p^e}((log N)^2 / log log N), quadratically improving Grolmusz's Omega(log N) bound and sharpening the Omega(log N log log N) BDL/PFR bound. We also construct four-label terminal obstructions for unrestricted moduli 12, 15, 30 and a 20-label canonical modulo-6 order-five single-pivot obstruction (Q_5 = 4,068,090).",
+  "keywords": [
+    "matching vector families",
+    "composite modulus",
+    "restricted set intersections",
+    "co-diagonal matrices",
+    "additive combinatorics",
+    "locally decodable codes"
+  ],
+  "license": "cc-by-4.0",
+  "language": "eng"
+}

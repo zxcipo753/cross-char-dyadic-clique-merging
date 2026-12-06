@@ -1,0 +1,13 @@
+lucas 11784
+cross_intersections 5460
+exact_boolean_ranks 126
+integer_box_features 22569
+integer_log_grid 32896
+specialized_constants 2193
+exact_prime_entries 19628
+crt_residues 2786
+directed_energy_orders 16384
+obstruction_entries 48
+reverse_obstruction_entries 48
+projective_entries 1020100
+merge_rank_entries 6817

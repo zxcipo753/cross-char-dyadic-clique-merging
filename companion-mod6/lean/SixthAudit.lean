@@ -1,0 +1,39 @@
+import SixthIntrinsic
+import SixthWitness
+
+#print axioms MVFifth.diagonalSupport
+#print axioms MVSixth.weightUnit
+#print axioms MVSixth.energyToZeros
+#print axioms MVSixth.fibreSupport
+#print axioms MVSixth.merge
+#print axioms MVSixth.iterate
+#print axioms MVSixth.coding
+#print axioms MVSixth.terminal
+#print axioms MVSixth.dyadic
+#print axioms MVSixth.pad
+#print axioms MVSixth.arbitraryOrder
+#print axioms MVSixth.markedLe
+#print axioms MVSixth.groupLower
+#print axioms MVSixth.directed
+#print axioms MVSixth.affineEnergy
+#print axioms MVSixth.capacity
+#print axioms MVSixth.rankSize
+#print axioms MVSixth.canonical
+#print axioms MVSixth.dyadicChoice
+#print axioms MVSixth.optimized
+#print axioms MVSixth.canonicalLog
+#print axioms MVSixth.diagonalLower
+#print axioms MVSixth.fourthLoss
+#print axioms MVSixth.fifthLoss
+#print axioms MVSixth.symmetricRankEnergy
+#print axioms MVSixth.rankMoment
+#print axioms MVSixth.rankLog
+#print axioms MVSixth.affineRank
+#print axioms MVSixth.bothRanks
+#print axioms MVSixth.Witness.canonicalTable
+#print axioms MVSixth.Witness.flagBits
+#print axioms MVSixth.Witness.rawRealization
+#print axioms MVSixth.Witness.marks
+#print axioms MVSixth.Witness.collision
+#print axioms MVSixth.Witness.pivots
+#print axioms MVSixth.Witness.independent
