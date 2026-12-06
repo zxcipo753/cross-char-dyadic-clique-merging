@@ -3,18 +3,20 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-07",
-  "version": "1.1.0",
+  "version": "1.3.0",
   "creators": [
     {
       "name": "Peng, Qian",
-      "orcid": "0009-0009-2486-2485"
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
     },
     {
       "name": "Wu, Peiwei",
-      "orcid": "0009-0008-3096-1669"
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
     }
   ],
-  "description": "<p>Dyadic interleaving bounds every labelled additive energy of the test rows of a matrix by the energy of coordinate vectors. The comparison attains equality at rank one at power-of-two orders.</p><p>A separate count of distinct-label ordered cliques gives a size bound at every positive integer order for abelian-group tests using the original directed rank. The finite-group bound has uniform coefficient 9/2. The more precise integer-order coefficient tends to 4 as the ratio log<sub>2</sub>|H| / log<sub>2</sub>(h+1) increases. For an unrestricted matching-vector family modulo six, the square of the base-two logarithm of its size is at most 9d log<sub>2</sub>(d+1) in dimension d at least one. The dyadic moment estimate gains an additive two inside the squared logarithm, and a scalar example explains its coefficient nine. The paper treats growing prime powers, endpoint-factorized residues and fixed-residue ranks on the Boolean cube. Examples on three, four and five labels distinguish terminal cancellation, raw collisions and endpoint normalization.</p>",
+  "description": "<p>Dyadic interleaving bounds each labelled additive energy of the test rows by the energy of the coordinate vectors, with equality at rank one for power-of-two orders. Counting distinct-label ordered cliques gives a size bound at every positive integer order for abelian-group tests with the original directed rank.</p><p>Writing A = log<sub>2</sub>|H| and L = log<sub>2</sub>(h+1), the square of the base-two logarithm of the family size is at most both (9/2) max{A,L} L and 4AL + L<sup>2</sup>. The additive bound lowers the unrestricted modulo-six estimate to 8d log<sub>2</sub>(d+1) in every positive dimension. The shifted dyadic scalar inequality has coefficient nine. Further results treat twice an odd prime power, endpoint-factorized residues and restricted intersections on the Boolean cube.</p>",
   "keywords": [
     "Matching-vector families",
     "Additive energy",

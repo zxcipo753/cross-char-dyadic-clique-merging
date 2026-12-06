@@ -2,7 +2,7 @@
 from collections import Counter
 from fractions import Fraction
 from itertools import product
-from math import comb, prod
+from math import comb, log2, prod
 from pathlib import Path
 
 
@@ -70,14 +70,28 @@ def check_constants():
             assert 4*t*t + u*(2*u-1) - u*(6*t-1) == 2*(u-t)*(u-2*t) >= 0
     for t in (1, 2, 4, 8, 16):
         assert 2**t <= 2*prod(range(1, 2*t, 2))
-    for d in range(1, 65):
+    print("Direct and dyadic inequalities and integer-order crossing points passed.")
+
+
+def check_modulo_six():
+    for d in range(1001):
         w = 1 + comb(d+1, 2)
-        assert w+1 <= (d+1)**2
-        if d >= 3:
-            assert w+1 <= 2**d
+        if d < 3:
+            size_bound = 2**d * w
+            assert size_bound == (1, 4, 16)[d]
+            log_size_squared = log2(size_bound)**2
         else:
-            assert 2**d*w == (4, 16)[d-1]
-    print("Direct and dyadic inequalities, crossing points, and small dimensions passed.")
+            assert w+1 <= 2**d and 2*(w+1) <= (d+1)**2
+            L = log2(w+1)
+            if d < 16:
+                assert L < 8
+                log_size_squared = 4.5*d*L
+            else:
+                assert w+1 <= d**2 and L**2 <= 4*d
+                log_size_squared = 4*d*L + L**2
+            assert log_size_squared <= 4*d*(L+1)
+        assert log_size_squared <= 8*d*log2(d+1)
+    print("Modulo-six coefficient eight passed for d = 0 through 1000.")
 
 
 TABLE = {"sixSlotBase3": (18, 104976, 1889568), "rootedTree": (10, 10040, 101000),
@@ -117,4 +131,5 @@ if __name__ == "__main__":
     check_endpoint_witness()
     check_terminal_witness()
     check_constants()
+    check_modulo_six()
     check_table()

@@ -2,15 +2,17 @@
 
 *Subexponential Bounds for Composite-Modulus Matching-Vector Families and Restricted Set Systems*
 
-Qian Peng (corresponding author, qianpeng@student.unimelb.edu.au) and Peiwei Wu. Version 1.1.0, 7 December 2026. [Peng ORCID](https://orcid.org/0009-0009-2486-2485) · [Wu ORCID](https://orcid.org/0009-0008-3096-1669) · [Manuscript PDF](manuscript/cross-char-dyadic-clique-merging.pdf) · [TeX source](manuscript/cross-char-dyadic-clique-merging.tex).
+Qian Peng (corresponding author, qianpeng@student.unimelb.edu.au) and Peiwei Wu. Version 1.3.0, 7 December 2026. [Peng ORCID](https://orcid.org/0009-0009-2486-2485) · [Wu ORCID](https://orcid.org/0009-0008-3096-1669) · [Manuscript PDF](manuscript/cross-char-dyadic-clique-merging.pdf) · [TeX source](manuscript/cross-char-dyadic-clique-merging.tex).
+
+The [concept DOI](https://doi.org/10.5281/zenodo.24890634) identifies the version series. The [v1.2.0 deposit](https://doi.org/10.5281/zenodo.24895373) contains the earlier modulo-six coefficient of nine.
 
 ## Results
 
 Theorem 1.1 bounds all labelled additive collisions of the test rows by the corresponding energy of the coordinate vectors. For dyadic $t\ge k\ge1$ and marking rank $h$, it gives $K^{t-k}E_k(z)\le h^{\binom{2t}{2}}E_t(\delta)$. Equality occurs for the all-ones marking matrix and the coordinate rows at $k=t$.
 
-Theorem 1.2 counts distinct-label ordered cliques in one sum fibre. For arbitrary abelian-group test rows satisfying the directed support condition and $z_i=c-\phi(w_i)$, it gives $K^k\le |S_k(w)|(h+1)^{k^2}$ for every positive integer $k$. With $A=\log_2|H|$ and $L=\log_2(h+1)$, the resulting finite-group bound is $(\log_2K)^2\le(9/2)\max(A,L)L$. Its integer-order coefficient tends to $4$ as $A/L$ grows. The rank is that of the original directed matrix.
+Theorem 1.2 counts distinct-label ordered cliques in one sum fibre. For arbitrary abelian-group test rows satisfying the directed support condition and $z_i=c-\phi(w_i)$, it gives $K^k\le |S_k(w)|(h+1)^{k^2}$ for every positive integer $k$. With $A=\log_2|H|$ and $L=\log_2(h+1)$, the resulting finite-group bound is $(\log_2K)^2\le(9/2)\max(A,L)L$. The same minimization gives the additive bound $(\log_2 K)^2\le4AL+L^2$, including $A=0$. Its integer-order coefficient tends to $4$ as $A/L$ grows. The rank is that of the original directed matrix.
 
-An unrestricted matching-vector family modulo six in dimension $d\ge1$ satisfies $(\log_2 K)^2\le9d\log_2(d+1)$. Theorem 3.3 also treats twice an odd prime power and endpoint-factorized residues. Theorem 3.4 and Proposition 3.5 give restricted-intersection bounds and exact fixed-residue ranks on the Boolean cube. Section 4 explains the distinction between a raw collision and one surviving endpoint normalization.
+An unrestricted matching-vector family modulo six in dimension $d\ge1$ satisfies $(\log_2 K)^2\le8d\log_2(d+1)$. Theorem 3.3 also treats twice an odd prime power and endpoint-factorized residues. Theorem 3.4 and Proposition 3.5 give restricted-intersection bounds and exact fixed-residue ranks on the Boolean cube. Section 4 explains the distinction between a raw collision and one surviving endpoint normalization.
 
 ## Reproducing the mathematics and tables
 
