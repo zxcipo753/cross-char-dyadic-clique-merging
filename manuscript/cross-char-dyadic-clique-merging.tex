@@ -1,550 +1,617 @@
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[margin=1in]{geometry}
+\usepackage[hmargin=1in,vmargin=.92in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{microtype}
+\usepackage{lmodern,microtype}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs}
-\usepackage{array}
-\usepackage{enumitem}
+\usepackage{booktabs,enumitem,needspace}
+\usepackage[section]{placeins}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
+\usetikzlibrary{arrows.meta}
 \usepackage[hidelinks]{hyperref}
-\usepackage[nameinlink,noabbrev]{cleveref}
-
+\hypersetup{pdftitle={Cross-Characteristic Dyadic Clique Merging: Subexponential Bounds for Composite-Modulus Matching-Vector Families and Restricted Set Systems},
+  pdfauthor={Qian Peng and Peiwei Wu},
+  pdfkeywords={matching-vector families, restricted intersections, additive energy, matrix rank, composite moduli},pdflang={en}}
+\urlstyle{same}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
-
-\newcommand{\F}{\mathbb{F}}
-\newcommand{\Z}{\mathbb{Z}}
-\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
 \newcommand{\rank}{\operatorname{rank}}
-\newcommand{\bits}{\operatorname{bits}}
-\newcommand{\multichoose}[2]{\left(\!\binom{#1}{#2}\!\right)}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\mathrm{ord}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,\nolinkurl{#1}}}
+\newcommand{\paperpart}[1]{\smallskip\noindent\emph{#1}\enspace}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=2em,topsep=4pt,itemsep=3pt}
+\raggedbottom
 
-\title{Cross-Characteristic Dyadic Clique Merging:\\Subexponential Bounds for Composite-Modulus Matching-Vector\\Families and Restricted Set Systems}
-\author{Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}. ORCID: \texttt{0009-0009-2486-2485}.} \and Peiwei Wu\thanks{ORCID: \texttt{0009-0008-3096-1669}.}}
-\date{December 6, 2026}
+\title{Cross-Characteristic Dyadic Clique Merging\\[.35em]
+\large Subexponential Bounds for Composite-Modulus Matching-Vector Families\\
+and Restricted Set Systems}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}. ORCID \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}.}
+\and Peiwei Wu\thanks{ORCID \href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}.}}
+\date{Revised December 7, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We introduce \emph{ordered fibre rank-support with dyadic clique merging}, an elementary two-field method that bounds all higher-order additive energies and $k$-fold sumset expansion of vectors in one characteristic using only the directed matrix rank of a disjoint-support compatibility flag in another characteristic, with no Polynomial Freiman--Ruzsa (PFR) extraction. Tensor-power amplification removes the constant factor in the fibre rank-support lemma, and an interleaved leaf ordering produces a triangular terminal matrix that eliminates flag-rank squaring for arbitrary asymmetric matrices. For any finite index set $I$ of size $K>0$, arbitrary fields $F$ and $D$, and matrices $U\in F^{I\times I}$ and $Z\in D^{I\times I}$ with nonzero diagonals and disjoint off-diagonal supports, every $k$-th additive energy satisfies the exact-at-rank-one comparison $K^{t-k}E_k(Z)\le (\rank_F U)^{\binom{2t}{2}} E_t(\delta)$ ($t=2^{\lceil\log_2 k\rceil}$, where $\delta_i$ are the standard basis vectors of $D^I$), giving $E_k(Z)\le (\rank_F U)^{\binom{2t}{2}} t^{2t} K^k$. When $D$ is finite, this yields the sharp universal bound
-\[
-(\lfloor\log_2 K\rfloor)^2 \;\le\; 10 \max\!\bigl(\lceil\log_2(|D|^{\rank_D Z})\rceil,\,\bits(\rank_F U)\bigr)\,\bits(\rank_F U),
-\]
-where $\bits(h)=\lfloor\log_2 h\rfloor+1$.
-
-This single mechanism breaks the $2^{O(d/\log d)}$ Bhowmick--Dvir--Lovett/PFR barrier and extends strictly beyond the 2026 three-restricted bounds of Aggarwal--Obremski and Saraogi:
-\begin{enumerate}[nosep,leftmargin=1.8em]
-\item For every odd prime power $p^e$ and every \emph{unrestricted} modulo-$2p^e$ matching-vector family in $(\Z/2p^e\Z)^d$ (all off-diagonal residues permitted), $\log_2 K = O(\sqrt{(p^e-1)\,d\log(2+d)} + (p^e-1)\log(2+d))$, improving to $\log_2 K = o(d/\log d)$ even for growing primes $p\asymp d^{1-\varepsilon}$ ($\varepsilon\in(0,1)$). For unrestricted modulo-$6$ ($S=\{1,2,3,4,5\}$), $(\lfloor\log_2 K\rfloor)^2 \le 20\,(d+1)\,\bits(d+1)$.
-\item For any distinct primes $p,q$, any modulo-$p^e q$ family whose off-diagonal inner products divisible by $p^e$ take at most one residue modulo $q$ per column---or, when $e=1$, factor as $a_i c_j\in\F_q^\times$ (covering all canonical modulo-$pq$ families and up to $(p^e-1)q+1$ nonzero residues)---satisfies $\log_2 K = O(((p^e-1)(\log q)\,d\log(2+d))^{1/2} + (p^e-1)\log(2+d))$, while two-field affine covers (including CRT crosses) avoid any polynomial lift.
-\item For every odd prime power $p^e$ and arbitrary (non-uniform, asymmetric) set families $(A_i,B_i)_{i\in I}$ in $2^{[n]}$ with $|A_i\cap B_i|\equiv r_i\pmod{2p^e}$ and $|A_i\cap B_j|\not\equiv r_j\pmod{2p^e}$ for $i\ne j$ (the Frankl--Wilson/Grolmusz problem), $(\lfloor\log_2 K\rfloor)^2 \le 10\,(n+1)\bigl((p^e-1)\bits(n+1)+1\bigr)$, and the underlying Vandermonde feature rank bound $\sum_{s=0}^{p^e-1}\binom{n}{s}$ is exact on the complete Boolean cube $2^{[n]}$ at residue~$0$.
-\item Every $N\times N$ co-diagonal matrix over $\Z/2p^e\Z$ has rank $\Omega_{p^e}((\log N)^2/\log\log N)$, quadratically improving Grolmusz's $\Omega(\log N)$ bound and sharpening the $\Omega(\log N\cdot\log\log N)$ bound from BDL and PFR.
-\end{enumerate}
-We also formalize four-label obstructions for unrestricted moduli $12,15,30$ and a $20$-label canonical modulo-$6$ order-five witness ($Q_5=4{,}068{,}090$). All main theorems and witnesses are kernel-checked and replayed in Lean~4.35.0 ($26$ modules, $77$ audited declarations, plus $11$ companion modulo-$6$ modules) without \texttt{sorry} or custom axioms.
+In a matching-vector family modulo \(6\), every off-diagonal inner product divisible by \(3\) is odd. We use this observation to prove that an unrestricted family in dimension \(d\) has size at most \(2^{O(\sqrt{d\log(2+d)})}\). The same bound holds modulo twice any fixed odd prime power. More generally, consider two matrices over different fields, each with nonzero diagonal, whose off-diagonal supports are disjoint. The rank of the first matrix bounds the additive energies of the rows of the second. The proof orders the terms in a collision so that two shorter lists can be interleaved using only forward entries of the first matrix. On the resulting ordered list, a triangular system determines the signed multiplicity of each label. The estimate also applies to canonical families modulo a product of two primes, to restricted intersections of pairs of set families, and to the factorization rank of co-diagonal matrices.
 \end{abstract}
+
+{\small\noindent\textit{Keywords.} Matching-vector families, additive energy, modular intersections, matrix rank.\par
+\noindent\textit{2020 Mathematics Subject Classification.} 05D05, 11B75.\par}
 
 \section{Introduction}\label{sec:intro}
 
-Let $m\ge 2$ and $d\ge 1$ be integers, and let $S\subseteq(\Z/m\Z)\setminus\{0\}$. An \emph{$S$-matching-vector family} of size $K$ in $(\Z/m\Z)^d$ consists of two lists $u_1,\dots,u_K,v_1,\dots,v_K\in(\Z/m\Z)^d$ such that
+Let \(M_{ij}=\langle u_i,v_j\rangle\), where \(u_1,\ldots,u_K\) and \(v_1,\ldots,v_K\) are vectors in \((\Z/m\Z)^d\). They form a \emph{matching-vector family} if \(M_{ii}=0\) and \(M_{ij}\ne0\) whenever \(i\ne j\). In an \(S\)-matching family all off-diagonal entries lie in a specified set \(S\subseteq(\Z/m\Z)\setminus\{0\}\). We call the family \emph{unrestricted} when every nonzero residue is allowed.
+
+How large can \(K\) be at \(m=6\)? Grolmusz constructed set systems whose incidence vectors give families of size \(\exp(\Omega((\log d)^2/\log\log d))\), even with \(S=\{1,3,4\}\)~\cite{Grolmusz2000}. His construction uses low-degree representations of the Boolean OR function modulo a composite integer~\cite{BBR1994}. For a fixed prime power the polynomial method gives an upper bound polynomial in \(d\). The relevant intersection theorems go back to Frankl and Wilson~\cite{FranklWilson1981} and are developed in~\cite{BabaiFrankl1992,BFKS2001}. For matching vectors over a prime power, a proof based on a sketch of Sivakanth Gopi appears in~\cite[\S2.4, Theorem~21]{ADLOS2025}.
+
+For arbitrary families and each fixed modulus \(m\), Bhowmick, Dvir, and Lovett proved \(K\le 2^{O_m(d/\log d)}\) assuming polynomial Freiman--Ruzsa over \((\Z/m\Z)^d\)~\cite{BDL2014}. The bounded-torsion theorem of Gowers, Green, Manners, and Tao supplies that hypothesis~\cite{GGMT2026}. In Claims~6.5--6.6 of the preprint version of~\cite{BDL2014}, they pass to a subfamily as the rank drops. Aggarwal, Dutta, Li, Obremski, and Saraogi~\cite{ADLOS2025} used collisions between sums of matching vectors to bound the size of restricted families. For \(3\)-restricted families, Aggarwal and Obremski obtained \(2^{O_m(\sqrt{d\log d})}\) for each fixed \(m\)~\cite{AggarwalObremski2026}. Saraogi obtained \(2^{O(\sqrt{d\log d\log m})}\) for \(2\le m\le\sqrt d\)~\cite{Saraogi2026}. In both statements the three permitted residues include the diagonal zero. Already the canonical set \(\{1,3,4\}\) modulo \(6\) gives four residues when zero is counted.
+
+Return to the unrestricted family modulo \(6\). Its inner-product table gives two indicator matrices,
 \[
-\langle u_i,v_i\rangle \equiv 0 \pmod{m} \quad (\forall i), \qquad
-\langle u_i,v_j\rangle \in S \pmod{m} \quad (\forall i\ne j).
+ U_{ij}=1-(M_{ij}\bmod 3)^2\quad\text{over }\F_3,\qquad
+ Z_{ij}=1-(M_{ij}\bmod 2)\quad\text{over }\F_2.
 \]
-When $S=(\Z/m\Z)\setminus\{0\}$, the family is \emph{unrestricted}; when $m=pq$ is a product of distinct primes and $S$ consists of the three nonzero residues congruent to $0$ or $1$ modulo both $p$ and $q$, it is \emph{canonical} (for $m=6$, $S=\{1,3,4\}$). Matching-vector families link extremal set theory, matrix rank over composite rings, locally decodable codes (LDCs), and private information retrieval (PIR).
+Both have diagonal entries \(1\). If an off-diagonal entry of \(U\) survives, then \(M_{ij}=3\bmod 6\), so the corresponding entry of \(Z\) vanishes. This holds for all five nonzero residues. The ternary matrix has rank at most \(1+\binom{d+1}{2}\). The binary rows lie in a translate of a subspace of dimension at most \(d\). We will show that these two facts force \(\log K=O(\sqrt{d\log(2+d)})\). For modulus \(2p^e\), a binomial coefficient detects divisibility by \(p^e\), and the same parity argument applies. The dependence on \(p^e\), including growing prime powers, is given in Theorem~\ref{thm:mvf}.
 
-For prime-power moduli $m=p^e$, the polynomial method of Frankl--Wilson~\cite{FranklWilson1981} and Babai--Frankl~\cite{BabaiFrankl1992} bounds $K$ polynomially in $d$. When $m$ has two distinct prime factors, Grolmusz~\cite{Grolmusz2000,Grolmusz2000EJC} used low-degree composite-modulus OR polynomials~\cite{BBR1994} to construct canonical modulo-$6$ set systems and matching-vector families of superpolynomial size $\exp(\Omega((\log d)^2/\log\log d))$, yielding explicit Ramsey graphs and low-rank co-diagonal matrices; Efremenko~\cite{Efremenko2009} and Dvir--Gopalan--Yekhanin~\cite{DGY2011} turned these families into the shortest known constant-query LDCs and two-server PIR schemes.
+\subsection{An energy estimate over two fields}
 
-On the upper-bound side, Bhowmick, Dvir, and Lovett~\cite{BDL2014} established $K\le 2^{O_m(d/\log d)}$ conditional on the Polynomial Freiman--Ruzsa (PFR) conjecture over finite torsion groups, which became unconditional via the bounded-torsion PFR theorem of Gowers, Green, Manners, and Tao~\cite{GGMT2024}. Recently, Aggarwal and Obremski~\cite{AggarwalObremski2026} and Saraogi~\cite{Saraogi2026} achieved $2^{O(\sqrt{d\log d\log m})}$ for \emph{$3$-restricted} matching-vector families---those whose inner products take at most three residues \emph{including} zero (at most two off-diagonal residues).
+Over a single field, the entrywise product of two such matrices is an invertible diagonal matrix, so \(K\) is at most the product of their ranks. When the characteristics differ, we use the nonzero entries of \(U\) to select tuples, then read the resulting additive relations in \(Z\). The order of the two indices matters here. We use the ordinary rank of \(U\) even when \(U_{ij}\ne0\) and \(U_{ji}=0\).
 
-\paragraph{The gap.}
-Even canonical modulo-$6$ families $\{0,1,3,4\}$ permit \emph{four} residues, while unrestricted modulo-$6$ and modulo-$2p^e$ families allow \emph{all} $2p^e-1$ nonzero off-diagonal residues. Moreover, the extraction step in~\cite[Claim~6.5]{BDL2014} incurs a density loss on the $d/\log d$ scale before rank reduction begins, and local single-pivot moment arguments hit a genuine obstruction at order five (Proposition~\ref{prop:witness}(ii)).
-
-\paragraph{Our method.}
-We bypass PFR extraction completely and work directly on the full labelled family across two separate algebraic structures: a low-rank \emph{flag matrix} $U$ over an arbitrary field $F$ (even of characteristic zero) and a \emph{test table} $Z$ valued in a finite field $D$ (or finite abelian group) whose off-diagonal support is disjoint from that of $U$. To bound the $k$-th additive energy $E_k(Z)$ at dyadic $k=2^n$, we index the $2k$ summands by the leaves of a full binary tree of height $n+1$ carrying an interleaved linear ordering. At each level we split into two halves of equal alternating sum and, \emph{within each equal-sum fibre}, apply a tensor-amplified matrix-rank support bound ($|E|\le R\,|M|$, constant~$1$) to the entrywise product of directed cross-flags between corresponding blocks. Every surviving pair merges into a twice-larger ordered clique while retaining its leaf labels. After $n+1$ merges, all $2k$ leaves form one ordered clique whose distinct-label test submatrix is triangular over $D$, forcing every participating label to occur at least twice and collapsing the terminal count to $K^k k^{2k}$.
-
-\subsection{Main results}\label{sec:results}
-
-Throughout, $\log$ denotes base-$2$ logarithm. For nonnegative integers $r,n,h$, define the sharp dyadic loss function and bit-length
+We write \(\log=\log_2\) and \(\N=\{0,1,\ldots\}\). Let \(I\) be a finite nonempty label set of size \(K\). A logarithmic size bound extends to the empty family by writing \(\log\max\{1,K\}\). For a map \(z:I\to G\) into an abelian group, write
 \[
-\Lambda_{\mathrm{sharp}}(r,n) \;:=\; r^{\binom{2^{n+1}}{2}}\, (2^n)^{2^{n+1}},
-\qquad
-\bits(h) \;:=\; \lfloor \log_2 h \rfloor + 1,
+ \begin{split}
+ E_k(z)&=\#\{(x,y)\in I^k\times I^k:\ \textstyle\sum_j z_{x_j}=\sum_j z_{y_j}\},\\
+ S_k(z)&=\{\textstyle\sum_j z_{x_j}:x\in I^k\}.
+ \end{split}
 \]
-with $\lfloor\log_2 0\rfloor = 0$, so $h\le 2^{\bits(h)}$ for every $h\ge 0$. For a finite set $I$ and $z:I\to G$ into an abelian group $G$, the ordered $k$-th additive energy and $k$-fold sumset are
+Repeated values of \(z\) retain their labels. Given \(R\subseteq I^2\), let \(Q_k(z,R)\) count those collisions with \((y_j,x_j)\in R\) for each \(j\). For \(t\ge1\) set
 \[
-E_k(z) \;:=\; \bigl|\bigl\{(x,y)\in I^k\times I^k : \textstyle\sum_{r=1}^k z(x_r)=\sum_{r=1}^k z(y_r)\bigr\}\bigr|,
-\qquad
-S_k(z) \;:=\; \bigl\{\textstyle\sum_{r=1}^k z(x_r) : x\in I^k\bigr\},
+ B_t(h)=(2t-1)!!\, h^{\binom{2t}{2}},\qquad
+ (2t-1)!!=1\cdot3\cdots(2t-1).
 \]
-and given $R\subseteq I\times I$, $Q_k(z,R)$ denotes the subcount of pairs in $E_k(z)$ with $(y_r,x_r)\in R$ for every $r\in[k]$. Repeated rows are always retained with multiplicity.
 
-\begin{theorem}[Ordered two-field energy collapse, sumset growth, and size bound]\label{thm:master}
-Let $I$ be a finite set of size $K>0$, and let $F$ and $D$ be arbitrary fields. Suppose $U\in F^{I\times I}$ satisfies $U_{ii}\ne 0$ for all $i\in I$ and has directed rank $h=\rank_F(U)$, and suppose $z:I\to D^I$ satisfies $z_i(i)\ne 0$ for all $i\in I$ and $z_i(j)=0$ whenever $i\ne j$ and $U_{ij}\ne 0$. Write $\delta_i\in D^I$ for the $i$-th standard basis vector ($\delta_i(j)=\mathbf{1}_{i=j}$).
-\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
-\item \emph{Exact-at-rank-one and unsquared all-order energy collapse.} For every $n\ge 0$ and $1\le k\le 2^n$ (even if both $F$ and $D$ are infinite),
-\begin{gather*}
-K^{2^n-k}\, E_k(z) \;\le\; h^{\binom{2^{n+1}}{2}}\, E_{2^n}(\delta), \\
-K^k \;\le\; Q_k(z,\{U\ne 0\}) \;\le\; E_k(z) \;\le\; \Lambda_{\mathrm{sharp}}(h,n)\, K^k.
-\end{gather*}
-The first inequality is exact at $h=1$, $k=2^n$ (attained by $U=J$ and $z=\delta$). If $D$ is merely an abelian group (no field structure), then $E_k(z)\le \Lambda_{\mathrm{sharp}}(h,n)\,K^k$ when $U$ has symmetric support, and $E_k(z)\le \Lambda_{\mathrm{sharp}}(h^2,n)\,K^k$ in general.
-\item \emph{Affine capacity, sumset growth, and template subtraction.} If $z_i = c - \phi(w_i)$ for some $c\in D^I$, abelian group $H$, homomorphism $\phi:H\to D^I$, and $w:I\to H$, then for every $n\ge 0$ and $1\le k\le 2^n$,
-\[
-K^k \;\le\; |S_k(w)| \cdot \Lambda_{\mathrm{sharp}}(h,n)
-\]
-(and $K^k\le |H|\,\Lambda_{\mathrm{sharp}}(h,n)$ for finite $H$). In particular, if $D$ is finite and $B,T\in D^{I\times I}$ satisfy $T_{ii}\ne B_{ii}$ and ($i\ne j, U_{ij}\ne 0\Rightarrow T_{ij}=B_{ij}$), then $K^k \le |D|^{\rank_D T + \rank_D B}\,\Lambda_{\mathrm{sharp}}(h,n)$.
-\item \emph{Two-field disjoint-support matrices.} If $D$ is finite and $Z\in D^{I\times I}$ satisfies $Z_{ii}\ne 0$ and ($i\ne j, U_{ij}\ne 0\Rightarrow Z_{ij}=0$), then $K^k \le |D|^{\rank_D Z}\,\Lambda_{\mathrm{sharp}}(h,n)$ for all $n\ge 0$, $1\le k\le 2^n$, and unconditionally (including $K=0$),
-\[
-(\lfloor\log_2 K\rfloor)^2 \;\le\; 10 \max\!\bigl(\lceil\log_2(|D|^{\rank_D Z})\rceil,\,\bits(h)\bigr)\,\bits(h).
-\]
-If $F$ is also finite, one may take the minimum over $(U,Z)$ and $(Z,U)$. Over any abelian group $D$ and finite subgroup $H\le D^I$ containing the rows $z_i$, $(\lfloor\log_2 K\rfloor)^2$ is at most $10\max(\lceil\log_2|H|\rceil,\bits(h^2))\,\bits(h^2)$.
+\begin{theorem}[Two-field energy and size bounds]\label{thm:master}
+Let \(F,D\) be fields, \(U\in F^{I\times I}\), and \(Z\in D^{I\times I}\). Suppose both diagonals are nonzero and the off-diagonal supports are disjoint. Write \(h=\rank_F U\), let \(z_i\) be row \(i\) of \(Z\), and let \(\delta_i\) be the \(i\)-th standard basis vector of \(D^I\). Let \(t\) be a power of two and \(1\le k\le t\).
+\begin{enumerate}
+\item The energies satisfy
+\begin{align}
+ K^{t-k}E_k(z)&\le h^{\binom{2t}{2}}E_t(\delta),\label{eq:energy}\\
+ K^k\le Q_k(z,\supp U)&\le E_k(z)\le B_t(h)K^k.\label{eq:moment}
+\end{align}
+Equality in \eqref{eq:energy} is attained at \(h=1\) and \(k=t\) by the all-ones matrix \(U\) and \(z_i=\delta_i\).
+\item Suppose \(z_i=c-\phi(w_i)\), where \(c\in D^I\), \(w_i\in H\), and \(\phi:H\to D^I\) is a homomorphism of additive groups. Then
+\begin{equation}
+ K^k\le |S_k(w)|B_t(h).\label{eq:affine}
+\end{equation}
+For finite \(H\), put \(A=\log|H|\) and \(L=\log(h+1)\). Then
+\begin{equation}
+ (\log K)^2\le 9\max\{A,L\}\,L.\label{eq:nine}
+\end{equation}
+\item If \(D\) is finite, then \(K^k\le |D|^{\rank_D Z}B_t(h)\), and \eqref{eq:nine} holds with \(A=(\rank_D Z)\log|D|\). If \(F\) is also finite, the two bounds obtained by exchanging \(U\) and \(Z\) may be minimized.
 \end{enumerate}
 \end{theorem}
 
-Theorem~\ref{thm:master} decouples the two characteristics: the test rank $\rank_D(Z)$ enters linearly, while the flag rank $\rank_F(U)$ enters only \emph{logarithmically} via $\bits(h)$. Consequently, polynomial-degree zero indicators over $\F_p$---including a carry-sensitive generating-function expansion over arbitrary nonnegative integers (Lemma~\ref{lem:box})---pair cleanly with linear dot products over $\F_q$.
+Translating all rows preserves collisions between equal-length sums. Part~\textup{(ii)} therefore lets us use a space of size \(2^d\) for the binary rows in the modulo-six example. Another consequence is useful when a comparison matrix is prescribed. If \(T,C\in D^{I\times I}\) agree wherever \(U\) is nonzero off the diagonal, and \(T_{ii}\ne C_{ii}\) for every \(i\), take \(Z=T-C\). Part~\textup{(iii)} gives \(K^k\le |D|^{\rank_D T+\rank_D C} B_t(h)\) for finite \(D\).
 
-Write $\multichoose{d}{s}$ for the multiset coefficient (equal to $\binom{d+s-1}{s}$ for $d\ge 1$, $1$ for $s=0$, and $0$ for $d=0,s\ge 1$), and set
+\section{From collisions to ordered cliques}\label{sec:merge}
+
+The first step takes place inside one fibre of an additive sum. We want to impose several nonvanishing conditions on a pair of tuples and still retain a controlled fraction of the fibre. The product of the tests records all of them in a single matrix.
+
+\begin{lemma}[Rank and support on a fibre]\label{lem:diag}
+Let \(M\) be an \(N\times N\) matrix over a field, of rank \(R\), with nonzero diagonal and \(e\) nonzero entries. Then \(N^2\le Re\).
+
+Let \(\mathcal A,C,\mathcal T\) be finite sets, \(v:\mathcal A\to G\) any map, and suppose that over a common field we have, for each \(c\in C\),
 \[
-w_{\mathrm{prime}}(d,p) := 1 + \multichoose{d}{p-1}, \qquad w_{\mathrm{box}}(d,p^e) := \binom{d+p^e-1}{d}.
+ H_c(a,b)=\sum_{\tau\in\mathcal T}l_{a,c,\tau}w_{b,c,\tau},\qquad H_c(a,a)\ne0.
 \]
-
-\begin{theorem}[Composite-modulus matching-vector families]\label{thm:mvf}
-Let $p,q$ be distinct primes, $e\ge 1$, and $d\ge 0$.
-\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
-\item \emph{Unrestricted modulo-$2p^e$ families.} If $p$ is an odd prime and $u,v:I\to(\Z/2p^e\Z)^d$ satisfy $\langle u_i,v_i\rangle=0$ and $\langle u_i,v_j\rangle\ne 0$ in $\Z/2p^e\Z$ for all $i\ne j$, then for all $n\ge 0$ and $1\le k\le 2^n$ ($K=|I|>0$),
-\begin{gather*}
-K^k \;\le\; 2^d\,\Lambda_{\mathrm{sharp}}\bigl(w_{\mathrm{box}}(d,p^e),n\bigr), \\
-(\lfloor\log_2 K\rfloor)^2 \;\le\; 10\max\!\bigl(d,\,\bits(w_{\mathrm{box}}(d,p^e))\bigr)\,\bits(w_{\mathrm{box}}(d,p^e)).
-\end{gather*}
-When $e=1$ (unrestricted modulo-$2p$), $w_{\mathrm{prime}}(d,p)$ replaces $w_{\mathrm{box}}(d,p)$; in particular, every unrestricted modulo-$6$ family ($S=\{1,2,3,4,5\}$) satisfies
-\[
-(\lfloor\log_2 K\rfloor)^2 \;\le\; 20\,(d+1)\,\bits(d+1).
-\]
-Uniformly in $d\ge 1$ and $s=p-1$, $\log_2 K = O\bigl(\sqrt{ds\log(2+d/s)} + s\log(2+d/s)\bigr)$, so $\log_2 K=o(d)$ whenever $p=o(d)$ and $\log_2 K=o(d/\log d)$ even for growing primes $p\asymp d^{1-\varepsilon}$ ($0<\varepsilon<1$). For every fixed $p^e$, $\log_2 K = O(\sqrt{(p^e-1)\,d\log(2+d)})$.
-\item \emph{Asymmetric and twisted modulo-$p^e q$ families.} Let $u,v:I\to\N^d$ satisfy $\langle u_i,v_i\rangle\equiv r_i\pmod{p^e}$, $\langle u_i,v_i\rangle\not\equiv c_i\pmod{q}$, and ($\langle u_i,v_j\rangle\equiv r_j\pmod{p^e}\Rightarrow\langle u_i,v_j\rangle\equiv c_j\pmod{q}$) for all $i\ne j$. Then
-\begin{gather*}
-K^k \;\le\; q^d\,\Lambda_{\mathrm{sharp}}\bigl(w_{\mathrm{box}}(d,p^e),n\bigr), \\
-(\lfloor\log_2 K\rfloor)^2 \;\le\; 10\max\!\bigl(\lceil\log_2 q\rceil d,\,\bits(w_{\mathrm{box}}(d,p^e))\bigr)\,\bits(w_{\mathrm{box}}(d,p^e)).
-\end{gather*}
-This covers every modulo-$p^e q$ matching-vector family with $|S\cap p^e\Z|\le 1$ (up to $(p^e-1)q+1$ nonzero residues, including all canonical modulo-$pq$ families). When $e=1$, the same bound with $w_{\mathrm{prime}}(d,p)$ even permits multiple off-diagonal residues on the $p$-fibre whenever they factor by endpoints as $\langle u_i,v_j\rangle\equiv a_i c_j\pmod{q}$ with $a_i,c_j\in\F_q^\times$.
-\item \emph{Two-field affine hyperplane covers and CRT crosses.} If $p,q\mid m$ are primes and $u,v:I\to(\Z/m\Z)^d$, $a:I\to\F_p$, $c:I\to\F_q$ satisfy $\langle u_i,v_i\rangle\not\equiv a_i\pmod{p}$, $\langle u_i,v_i\rangle\not\equiv c_i\pmod{q}$, and ($\langle u_i,v_j\rangle\equiv a_j\pmod{p}$ or $\langle u_i,v_j\rangle\equiv c_j\pmod{q}$) for all $i\ne j$, then without any polynomial-degree lift,
-\[
-K^k \;\le\; q^d\,\Lambda_{\mathrm{sharp}}(d+1,n),
-\qquad
-(\lfloor\log_2 K\rfloor)^2 \;\le\; 10\max\!\bigl(\lceil\log_2 q\rceil d,\,\bits(d+1)\bigr)\,\bits(d+1).
-\]
-In particular, for canonical $\{1,3,4\}$ modulo-$6$ families with binary and ternary inner-product tables $A,B$ of ranks $a=\rank_{\F_2}A$ and $b=\rank_{\F_3}B$, applying Theorem~\ref{thm:master}(iii) in both directions yields
-\[
-K^k \;\le\; \min\!\bigl(3^b\Lambda_{\mathrm{sharp}}(a+1,n),\; 2^a\Lambda_{\mathrm{sharp}}(b+1,n)\bigr).
-\]
-\end{enumerate}
-\end{theorem}
-
-For $\{0,1\}$-indicator vectors, the box-feature rank sharpens to the truncated binomial sum $W(n,h):=\sum_{s=0}^h\binom{n}{s}$ via Vandermonde's identity on subset layers, resolving the subexponential upper-bound regime for composite-modulus Frankl--Wilson/Grolmusz restricted set-intersection families.
-
-\begin{theorem}[Modulo-$2p^e$ restricted set-intersection families]\label{thm:sets}
-Let $p$ be an odd prime, $e\ge 1$, $n\ge 0$, and $r:I\to\N$. Let $A,B:I\to 2^{[n]}$ be arbitrary (possibly non-uniform and asymmetric) families of subsets of $[n]$ such that
-\[
-|A_i\cap B_i| \equiv r_i \pmod{2p^e} \quad (\forall i\in I),
-\qquad
-|A_i\cap B_j| \not\equiv r_j \pmod{2p^e} \quad (\forall i\ne j).
-\]
-Then for $K=|I|>0$, every $a\ge 0$, and $1\le k\le 2^a$,
-\[
-K^k \;\le\; 2^n\,\Lambda_{\mathrm{sharp}}\bigl(W(n,p^e-1),a\bigr),
-\]
-and unconditionally (for all $K\ge 0$),
-\[
-(\lfloor\log_2 K\rfloor)^2 \;\le\; 10\,(n+1)\,\bigl((p^e-1)\,\bits(n+1)+1\bigr).
-\]
-In particular, for every fixed odd prime power $p^e$, $\log_2 K = O\bigl(\sqrt{(p^e-1)\,n\log(2+n)}\bigr)$.
-\end{theorem}
-
-The Vandermonde rank bound $W(n,p^e-1)$ entering Theorem~\ref{thm:sets} cannot be lowered uniformly across the Boolean cube:
-
-\begin{proposition}[Exact Boolean-cube flag rank]\label{prop:flag-sharp}
-Let $F$ be any field, $n,h,c\ge 0$, and let $\mathcal{L}_{n,h}:=\{T\subseteq[n]:|T|\le h\}$.
-\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
-\item For any injective family $T:J\to 2^{[n]}$, the incidence matrix $V_{ij}=\mathbf{1}_{T_j\subseteq T_i}$ over $F$ satisfies $\det V=1$.
-\item The shifted binomial matrix on $\mathcal{L}_{n,h}$ has exact rank
-\[
-\rank_F\!\left(\binom{|T\cap T'|+c}{h}\right)_{T,T'\in\mathcal{L}_{n,h}}
-\;=\; \Bigl|\Bigl\{T\in\mathcal{L}_{n,h} : \binom{c}{h-|T|}\ne 0\text{ in }F\Bigr\}\Bigr|.
-\]
-\item For every prime $p$ and $e\ge 1$, the zero-residue Lucas indicator matrix $\beta_{p,e,0}$ (Lemma~\ref{lem:lucas}) on the complete Boolean cube $2^{[n]}$ attains exact rank
-\[
-\rank_{\F_p}\!\bigl(\beta_{p,e,0}(|A\cap B|)\bigr)_{A,B\subseteq[n]} \;=\; W(n,p^e-1).
-\]
-\end{enumerate}
-\end{proposition}
-
-Inverting Theorems~\ref{thm:master} and~\ref{thm:mvf} strengthens lower bounds on the factorization rank of co-diagonal matrices over composite rings~\cite{Grolmusz2000EJC}.
-
-\begin{corollary}[Co-diagonal matrix rank over $\Z/2p^e\Z$ and cross-characteristic pairs]\label{cor:codiag}
-\leavevmode
-\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
-\item Let $p$ be an odd prime and $e\ge 1$. Every $N\times N$ co-diagonal matrix $M$ over $\Z/2p^e\Z$ ($M_{ii}=0$, $M_{ij}\ne 0$ for $i\ne j$) of factorization rank $d$ satisfies
-\[
-(\lfloor\log_2 N\rfloor)^2 \;\le\; 10\max\!\bigl(d,\,\bits(w_{\mathrm{box}}(d,p^e))\bigr)\,\bits(w_{\mathrm{box}}(d,p^e))
-\]
-(with $w_{\mathrm{prime}}(d,p)$ when $e=1$), giving $d=\Omega_{p^e}((\log N)^2/\log\log N)$ for fixed $p^e$ and $N\ge 3$.
-\item For fixed finite fields $F_1,F_2$ and any $N\times N$ matrices $U\in F_1^{N\times N}$, $Z\in F_2^{N\times N}$ with nonzero diagonals and disjoint off-diagonal supports,
-\[
-\max\bigl(\rank_{F_1} U,\,\rank_{F_2} Z\bigr) \;=\; \Omega_{F_1,F_2}\!\left(\frac{(\log N)^2}{\log\log N}\right) \qquad (N\ge 3).
-\]
-\end{enumerate}
-\end{corollary}
-
-Finally, we record two explicit obstructions delimiting the method: four-label collisions when two nonzero off-diagonal residues appear on the $p$-fibre (moduli $12,15,30$), and a $20$-label canonical modulo-$6$ witness showing why local single-pivot completion breaks down at order five.
-
-\begin{proposition}[Terminal-lemma and order-five obstructions]\label{prop:witness}
-\leavevmode
-\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
-\item \emph{Four-label obstruction for unrestricted moduli $12,15,30$.} For each $m\in\{12,15,30\}$, the four vectors $u_0=\frac{m}{3}(1,1,1)$, $u_1=\frac{m}{3}(1,2,2)$, $u_2=\frac{m}{3}(1,1,2)$, $u_3=\frac{m}{3}(1,2,1)$ in $(\Z/m\Z)^3$ satisfy $u_0+u_1=u_2+u_3$, $\langle u_i,u_i\rangle=0$, and for $i\ne j$, $\langle u_i,u_j\rangle\equiv 0\pmod{m/3}$ while $\langle u_i,u_j\rangle\equiv 2\pmod{3}$ if $\lfloor i/2\rfloor=\lfloor j/2\rfloor$ and $\equiv 1\pmod{3}$ otherwise. Hence all four distinct rows sum to zero on a full $(m/3)$-clique whenever two distinct nonzero residues modulo $3$ are permitted.
-\item \emph{Order-five single-pivot obstruction modulo $6$.} There exists an explicit $20$-label canonical $\{1,3,4\}$ modulo-$6$ family $(U,V)$ whose $20$ test rows are linearly independent over $\F_2$, with ten labels $P_0,\dots,P_4,N_0,\dots,N_4$ such that every pair $(P_i,N_i)$ is mutually marked, $\sum_{t=0}^4 V_{P_t,j}=\sum_{t=0}^4 V_{N_t,j}$ in $\F_3$ for all $20$ columns $j$, the integer pivot totals are $1$ versus $4$ at every $P_i$ (and $4$ versus $1$ at every $N_i$), and the exact directed marked-difference counts are $Q_4=185{,}070$ and $Q_5=4{,}068{,}090$.
-\end{enumerate}
-\end{proposition}
-
-\section{Tensor-Amplified Fibre Support and Ordered Dyadic Merging}\label{sec:merge}
-
-We now present the complete proof of Theorem~\ref{thm:master}.
-
-\subsection{Constant-free fibre rank-support via tensor amplification}
-
-\begin{lemma}[Directed rank-support bound and tensor amplification]\label{lem:diag}
-Let $M\in F^{N\times N}$ be a square matrix over any field $F$ with nonzero diagonal entries $M_{ii}\ne 0$, rank $R=\rank_F(M)$, and $e=|\{(i,j): M_{ij}\ne 0\}|$. Then $N^2\le 4Re$. Moreover, for any finite sets $A,C,\mathcal{T},G$, any fibre map $v:A\to G$, and any test family $\mathrm{test}:A\times A\times C\to F$ with $\mathrm{test}(a,a,c)\ne 0$ and bilinear factorization $\mathrm{test}(a,b,c)=\sum_{t\in\mathcal{T}} l_{a,c,t} w_{b,c,t}$,
-\[
-\bigl|\{(a,b)\in A^2 : v(a)=v(b)\}\bigr| \;\le\; |\mathcal{T}|^{|C|}\,\bigl|\{(a,b)\in A^2 : v(a)=v(b)\ \text{and}\ \forall c,\,\mathrm{test}(a,b,c)\ne 0\}\bigr|.
-\]
+The number of pairs \((a,b)\) with \(v(a)=v(b)\) is at most \(|\mathcal T|^{|C|}\) times the number of such pairs with \(H_c(a,b)\ne0\) for every \(c\in C\).
 \end{lemma}
 
 \begin{proof}
-For the first assertion, assume $N\ge 1$ and put $q=\lfloor 2e/N\rfloor$. Let $L$ be the set of rows with at most $q$ nonzeros and $H$ its complement. Then $|H|(q+1)\le e$ while $N(q+1)>2e$, forcing $|L|\ge N/2$. In the principal submatrix $C=M|_{L\times L}$, every row has at most $q$ nonzeros and every column has a nonzero diagonal entry, so a row basis covers all $|L|$ columns: $N/2\le |L|\le q\,\rank_F(C)\le (2e/N)R$, giving $N^2\le 4Re$.
-
-For the second assertion, denote the left- and right-hand counts by $|E|$ and $|M|$. On each fibre $L_s=\{a\in A:v(a)=s\}$, the matrix $H^{(s)}(a,b)=\prod_{c\in C}\mathrm{test}(a,b,c)$ has nonzero diagonal and factors over $F$ through $\mathcal{T}^C$, so $\rank_F(H^{(s)})\le |\mathcal{T}|^{|C|}$. Applying the first bound to every fibre and summing over $s\in G$ yields $|E|\le 4\,|\mathcal{T}|^{|C|}\,|M|$. Now fix any integer $s\ge 1$ and apply this inequality to the $s$-fold Cartesian power $A^s$ with fibre map $v^{\times s}:A^s\to G^s$ and test index set $[s]\times C$. The equal-fibre pairs and marked pairs identify bijectively with $E^s$ and $M^s$, while the feature dimension becomes $|\mathcal{T}|^{s|C|}$, yielding
+For \(N>0\), give the indices of \(M\) a uniformly random ordering. Keep \(i\) if it comes first in the support of row \(i\). If two retained indices satisfy \(M_{ij}\ne0\) and \(i\ne j\), then \(i\) precedes \(j\). Thus the retained principal submatrix, in the chosen order, is upper triangular with nonzero diagonal. Its size is at most \(R\). With \(s_i\) the number of nonzeros in row \(i\), taking expectations and applying Cauchy--Schwarz gives
 \[
-|E|^s \;\le\; 4\,\bigl(|\mathcal{T}|^{|C|}\,|M|\bigr)^s \qquad \text{for every } s\ge 1.
+ R\ge\sum_i\frac1{s_i}\ge\frac{N^2}{\sum_i s_i}=\frac{N^2}{e}.
 \]
-If $|E|>|\mathcal{T}|^{|C|}|M|=:B$, then $B\ge 1$ (since $s=1$ rules out $B=0$), and Bernoulli's inequality at $s=4B+1$ gives $4B\cdot B^{4B} < (B+4B+1)B^{4B} \le (B+1)^{4B+1}\le |E|^{4B+1}\le 4B^{4B+1}$, a contradiction. Hence $|E|\le |\mathcal{T}|^{|C|}|M|$.
+The empty matrix satisfies the inequality as well.
+
+On each nonempty fibre \(v^{-1}(g)\), take the matrix with entries \(\prod_{c\in C}H_c(a,b)\). Expanding the product gives a factorization through \(\mathcal T^C\). Its diagonal is nonzero and its support consists exactly of the pairs passing every test. Apply the first assertion on each fibre and sum.
 \end{proof}
 
-\begin{remark}
-On a single fibre, the constant-free bound $N^2\le R e$ also follows by a classical directed random-ordering (Caro--Wei) argument: selecting vertices that precede all other columns in their row support yields an invertible triangular principal submatrix, so $R\ge\sum_i 1/s_i\ge N^2/\sum_i s_i=N^2/e$. The tensor-amplification proof above avoids probability and composes directly across multiple simultaneous tests in Lean.
-\end{remark}
+There is also a tensor-power proof starting from the rank--sparsity inequality \(N^2\le4Re\) of Golovnev, Regev, and Weinstein~\cite{GRW2017}. Applied to \(M^{\otimes s}\), it gives \(N^{2s}\le4R^se^s\). Taking \(s\)-th roots and letting \(s\) grow removes the factor \(4\). The formalization uses the same amplification on Cartesian powers of the fibres.
 
-\subsection{Interleaved ordered cliques and triangular termination}
+\subsection{Interleaving the leaves}
 
-For each $n\ge 0$, let $T_n$ be the set of $2^n$ leaves of a full binary tree of height $n$ ($T_0=\{\bullet\}$, $T_{n+1}=T_n\sqcup T_n$), with alternating signs $\varepsilon_0(\bullet)=1$, $\varepsilon_{n+1}(\mathrm{inl}\,i)=\varepsilon_n(i)$, $\varepsilon_{n+1}(\mathrm{inr}\,i)=-\varepsilon_n(i)$, and alternating sum $\mathrm{alt}_n(f)=\sum_{i\in T_n}\varepsilon_n(i)f(i)$. Define the \emph{interleaved linear key} $\mathrm{key}_n:T_n\to\N$ inductively by
-\[
-\mathrm{key}_0(\bullet)=0, \qquad
-\mathrm{key}_{n+1}(\mathrm{inl}\,i)=2\mathrm{key}_n(i), \qquad
-\mathrm{key}_{n+1}(\mathrm{inr}\,i)=2\mathrm{key}_n(i)+1.
-\]
-Given any directed flag $U:I\times I\to F$ (no symmetry assumed), an \emph{$m$-level ordered clique} is a map $\gamma:T_m\to I$ such that $U(\gamma(a),\gamma(b))\ne 0$ whenever $\mathrm{key}_m(a)\le\mathrm{key}_m(b)$. Write $\mathcal{W}_m(U)$ for the set of $m$-level ordered cliques, $\mathrm{val}_m(\gamma)=\mathrm{alt}_m(z\circ\gamma)$, and
-\[
-Z_{\mathrm{ord}}(n,m) \;:=\; \bigl|\bigl\{f:T_n\to\mathcal{W}_m(U) : \mathrm{alt}_n(\mathrm{val}_m\circ f)=0\bigr\}\bigr|.
-\]
+Consider two ordered pairs \(a=(a_1,a_2)\), \(b=(b_1,b_2)\) whose forward entries in \(U\) are nonzero. To use Lemma~\ref{lem:diag}, every cross-test must remain nonzero when \(b=a\). Concatenation would ask for \(U(a_2,b_1)\), which becomes the reverse entry \(U(a_2,a_1)\). Interleaving places \(b_1\) before \(a_2\), so the same comparison asks for \(U(b_1,a_2)\). On the diagonal this is the forward entry already supplied by \(a\). The other cross-tests on the diagonal are either loops or forward entries. Figure~\ref{fig:merge} shows the change in direction.
 
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[>=Stealth, every node/.style={font=\footnotesize, align=center}]
-  \node[draw, rounded corners=3pt, fill=gray!8, inner sep=4.5pt] (c1) {$Z_{\mathrm{ord}}(3,0)\ge E_4(z)$\\{\scriptsize $8$ singletons}};
-  \node[draw, rounded corners=3pt, fill=gray!8, inner sep=4.5pt, right=1.15cm of c1] (c2) {$Z_{\mathrm{ord}}(2,1)$\\{\scriptsize $4$ ordered pairs}};
-  \node[draw, rounded corners=3pt, fill=gray!8, inner sep=4.5pt, right=1.15cm of c2] (c4) {$Z_{\mathrm{ord}}(1,2)$\\{\scriptsize $2$ ordered $4$-cliques}};
-  \node[draw, rounded corners=3pt, fill=gray!8, inner sep=4.5pt, right=1.15cm of c4] (c8) {$Z_{\mathrm{ord}}(0,3)\le K^4 4^8$\\{\scriptsize $1$ ordered $8$-clique}};
-  \draw[->, thick] (c1) -- node[above=2pt] {$\le h^4$} (c2);
-  \draw[->, thick] (c2) -- node[above=2pt] {$\le h^8$} (c4);
-  \draw[->, thick] (c4) -- node[above=2pt] {$\le h^{16}$} (c8);
+\begin{tikzpicture}[x=1.08cm,y=.88cm,>=Stealth,font=\small,
+ leaf/.style={draw=black!55,rounded corners=2pt,minimum width=.75cm,minimum height=.46cm,inner sep=2pt}]
+\node[anchor=east] at (-.65,1) {Concatenation};
+\node[anchor=east] at (-.65,0) {Interleaving};
+\node[leaf] (p1) at (0,1) {\(a_1\)};
+\node[leaf] (p2) at (1.25,1) {\(a_2\)};
+\node[leaf] (p3) at (2.5,1) {\(b_1\)};
+\node[leaf] (p4) at (3.75,1) {\(b_2\)};
+\node[leaf] (s1) at (0,0) {\(a_1\)};
+\node[leaf] (s2) at (1.25,0) {\(b_1\)};
+\node[leaf] (s3) at (2.5,0) {\(a_2\)};
+\node[leaf] (s4) at (3.75,0) {\(b_2\)};
+\draw[->,thick] (p2)--(p3);
+\draw[->,thick] (s2)--(s3);
+\node[anchor=west,font=\footnotesize] at (4.45,1.68) {Middle test at \(b=a\)};
+\node[anchor=west] at (4.45,1) {\(U(a_2,a_1)\)};
+\node[anchor=west] at (4.45,0) {\(U(a_1,a_2)\)};
 \end{tikzpicture}
-\caption{Ordered dyadic clique merging at order $k=4$ ($n=2$). Tensor amplification removes all factors of $4$, and interleaved keys orient each cross-test so that the unsquared directed rank $h=\rank_F U$ governs every stage, with exponents summing to $4+8+16=28=\binom{8}{2}$.}
-\label{fig:merge}
+\caption{The middle edge when two ordered pairs are joined. The hypothesis on \(a\) supplies the entry in the second row.}\label{fig:merge}
 \end{figure}
 
-\begin{lemma}[Constant-free ordered fibre merge]\label{lem:merge}
-Suppose $U_{ij}=\sum_{t\in\mathcal{T}} x_{it}y_{jt}$ over a field $F$ with $|\mathcal{T}|=h$. Then for all $m,n\ge 0$,
+Let \(T_n\) be the leaves of a complete binary tree of height \(n\), so \(T_0\) is a singleton and \(T_{n+1}\) consists of a left and a right copy of \(T_n\). Write \(\mathrm L\alpha,\mathrm R\alpha\) for these copies of a leaf. Give the sole leaf in \(T_0\) sign \(+1\). At each step keep the signs on the left copy and reverse them on the right. Denote the resulting sign of \(\alpha\in T_n\) by \(\varepsilon_n(\alpha)\in\{+1,-1\}\). For an abelian-group-valued map \(f\) on \(T_n\), write
+\(\operatorname{alt}_n(f)=\sum_{\alpha\in T_n}\varepsilon_n(\alpha)f(\alpha)\).
+The position \(\kappa_n:T_n\to\{0,\ldots,2^n-1\}\) is defined by
 \[
-Z_{\mathrm{ord}}(n+1,m) \;\le\; h^{2^n(2^m)^2}\, Z_{\mathrm{ord}}(n,m+1).
+ \kappa_0=0,\qquad \kappa_{n+1}(\mathrm L\alpha)=2\kappa_n(\alpha),\qquad
+ \kappa_{n+1}(\mathrm R\alpha)=2\kappa_n(\alpha)+1.
+\]
+Even and odd positions show inductively that \(\kappa_n\) is a bijection.
+
+An \emph{ordered clique} of length \(2^m\) is a labelling \(\gamma:T_m\to I\) such that
+\(U_{\gamma(\alpha),\gamma(\beta)}\ne0\) whenever \(\kappa_m(\alpha)\le\kappa_m(\beta)\).
+Let \(\mathcal W_m\) be the set of these labellings and put \(v_m(\gamma)=\operatorname{alt}_m(z\circ\gamma)\).
+For \(n,m\ge0\) write
+\[
+ Z_{\ord}(n,m)=
+ \#\{f:T_n\to\mathcal W_m:\operatorname{alt}_n(v_m\circ f)=0\}.
+\]
+The outer tree indexes the blocks still to be joined. The inner tree preserves every position already assigned to an ordered clique.
+
+\begin{lemma}[Merging blocks in an equal-sum fibre]\label{lem:merge}
+If \(U\) has nonzero diagonal and rank \(h\), then
+\[
+ Z_{\ord}(n+1,m)\le h^{\,2^n(2^m)^2}Z_{\ord}(n,m+1).
 \]
 \end{lemma}
 
 \begin{proof}
-Let $\mathcal{A}=\mathcal{W}_m(U)^{T_n}$, $v(a)=\mathrm{alt}_n(\mathrm{val}_m\circ a)$, and $C=T_n\times T_m\times T_m$ (of size $2^n(2^m)^2$). Splitting $T_{n+1}=T_n\sqcup T_n$ injects the set counted by $Z_{\mathrm{ord}}(n+1,m)$ into $\{(a,b)\in\mathcal{A}^2:v(a)=v(b)\}$. For $c=(i,\alpha,\beta)\in C$, orient the cross-test according to the relative order of $\mathrm{key}_m(\alpha)$ and $\mathrm{key}_m(\beta)$:
+Write \(U_{ij}=\sum_{\tau=1}^h x_{i\tau}y_{j\tau}\). The two halves of an outer labelling are maps \(a,b:T_n\to\mathcal W_m\), and its alternating sum is zero exactly when \(v(a)=v(b)\), where \(v(a)=\operatorname{alt}_n(v_m\circ a)\). For each \(i\in T_n\) and \(\alpha,\beta\in T_m\), test the entry
 \[
-\mathrm{test}(a,b,c) \;:=\; \begin{cases}
-U\bigl(a(i)(\alpha),\, b(i)(\beta)\bigr) & \text{if }\mathrm{key}_m(\alpha)\le\mathrm{key}_m(\beta),\\
-U\bigl(b(i)(\beta),\, a(i)(\alpha)\bigr) & \text{if }\mathrm{key}_m(\alpha)>\mathrm{key}_m(\beta).
-\end{cases}
+ H_{i,\alpha,\beta}(a,b)=
+ \begin{cases}
+ U_{a(i)(\alpha),\,b(i)(\beta)}, & \kappa_m(\alpha)\le\kappa_m(\beta),\\
+ U_{b(i)(\beta),\,a(i)(\alpha)}, & \kappa_m(\alpha)>\kappa_m(\beta).
+ \end{cases}
 \]
-Because $a(i)\in\mathcal{W}_m(U)$ is an ordered clique, $\mathrm{test}(a,a,c)\ne 0$ in both branches. Swapping $x$ and $y$ in the second branch expresses $\mathrm{test}(a,b,c)$ as a bilinear sum over $\mathcal{T}$ of size $h$. By Lemma~\ref{lem:diag},
-\[
-Z_{\mathrm{ord}}(n+1,m) \;\le\; h^{2^n(2^m)^2}\,\bigl|\{(a,b)\in\mathcal{A}^2 : v(a)=v(b)\ \text{and}\ \forall c,\,\mathrm{test}(a,b,c)\ne 0\}\bigr|.
-\]
-For any surviving pair $(a,b)$ and any $i\in T_n$, join $a(i)$ and $b(i)$ as the left and right subtrees of $\gamma_i:T_{m+1}\to I$. Observe that by the interleaving definition of $\mathrm{key}_{m+1}$:
-\begin{itemize}[nosep,leftmargin=1.8em]
-\item $\mathrm{key}_{m+1}(\mathrm{inl}\,\alpha)\le\mathrm{key}_{m+1}(\mathrm{inr}\,\beta) \iff 2\mathrm{key}_m(\alpha)\le 2\mathrm{key}_m(\beta)+1 \iff \mathrm{key}_m(\alpha)\le\mathrm{key}_m(\beta)$, supplied by the first branch of $\mathrm{test}(a,b,(i,\alpha,\beta))\ne 0$;
-\item $\mathrm{key}_{m+1}(\mathrm{inr}\,\beta)\le\mathrm{key}_{m+1}(\mathrm{inl}\,\alpha) \iff 2\mathrm{key}_m(\beta)+1\le 2\mathrm{key}_m(\alpha) \iff \mathrm{key}_m(\alpha)>\mathrm{key}_m(\beta)$, supplied by the second branch of $\mathrm{test}(a,b,(i,\alpha,\beta))\ne 0$;
-\end{itemize}
-while left-left and right-right pairs inherit the ordered-clique condition from $a(i),b(i)\in\mathcal{W}_m(U)$. Hence $\gamma_i\in\mathcal{W}_{m+1}(U)$ with $\mathrm{val}_{m+1}(\gamma_i)=\mathrm{val}_m(a(i))-\mathrm{val}_m(b(i))$, so $\mathrm{alt}_n(\mathrm{val}_{m+1}\circ\gamma)=v(a)-v(b)=0$. Because left and right subtrees are preserved, $(a,b)\mapsto\gamma$ is injective, completing the proof.
+When \(b=a\), both branches point forward in \(a(i)\). Each test has rank at most \(h\) as a matrix in \((a,b)\). In the second branch the \(y\)-factor belongs to \(a\) and the \(x\)-factor to \(b\). There are \(2^n(2^m)^2\) tests, so Lemma~\ref{lem:diag} gives the required power of \(h\).
+
+For a pair passing every test, join \(a(i)\) on the left to \(b(i)\) on the right for each \(i\). Within each old block the order is preserved. Between blocks, \(2\kappa_m(\alpha)<2\kappa_m(\beta)+1\) holds precisely in the first branch. Thus the joined labelling lies in \(\mathcal W_{m+1}\) and its value is \(v_m(a(i))-v_m(b(i))\). The outer alternating sum is \(v(a)-v(b)=0\). Restricting each new block to its two subtrees recovers \(a,b\), so distinct surviving pairs are counted separately by \(Z_{\ord}(n,m+1)\).
 \end{proof}
 
-\begin{lemma}[Triangular balance and exact terminal comparison]\label{lem:terminal}
-Let $D$ be any field, $U:I\times I\to F$, and $z:I\to D^I$ satisfy $z_i(i)\ne 0$ for all $i\in I$ and $z_i(j)=0$ whenever $i\ne j$ and $U_{ij}\ne 0$. For every $n\ge 0$ and every ordered clique $\gamma\in\mathcal{W}_{n+1}(U)$ with $\mathrm{alt}_{n+1}(z\circ\gamma)=0$, the grouped signed multiplicity $a_i:=\sum_{q\in T_{n+1}:\,\gamma(q)=i}\varepsilon_{n+1}(q)$ vanishes in $D$ for every $i\in I$. Consequently,
+\begin{lemma}[The last surviving label]\label{lem:terminal}
+Assume the two-field hypotheses of Theorem~\ref{thm:master}. If \(\gamma\in\mathcal W_{n+1}\) and \(\operatorname{alt}_{n+1}(z\circ\gamma)=0\), then the signed multiplicity of each label is zero in \(D\). In particular \(Z_{\ord}(0,n+1)\le E_{2^n}(\delta)\).
+\end{lemma}
+
+\begin{proof}
+For label \(i\) let \(c_i\in D\) be the sum of the signs of all leaves labelled \(i\). If any \(c_i\ne0\), choose the last leaf \(v\) in the interleaved order whose label \(j=\gamma(v)\) has \(c_j\ne0\). Every other label \(i\) with \(c_i\ne0\) has an occurrence before \(v\). Hence \(U_{ij}\ne0\) and \(z_i(j)=0\). At coordinate \(j\) the relation reads
 \[
-Z_{\mathrm{ord}}(0,n+1) \;\le\; E_{2^n}(\delta) \;\le\; K^{2^n} (2^n)^{2^{n+1}}.
+ 0=\sum_i c_i z_i(j)=c_j z_j(j),
+\]
+contradicting the nonzero diagonal. Thus \(\operatorname{alt}_{n+1}(\delta\circ\gamma)=0\). The positive and negative leaves form two sets of size \(2^n\). Listing each in a fixed order identifies all such zero-sum labellings, without the clique restriction, with the collisions counted by \(E_{2^n}(\delta)\).
+\end{proof}
+
+\subsection{The basis moment and the choice of order}
+
+The terminal energy still depends on the characteristic. A common upper bound comes from characteristic two, where the positions of a collision can be paired. We record the comparison for cyclic groups of possibly different orders, since the same argument will apply to group-valued tests.
+
+\begin{lemma}[Basis moment]\label{lem:moment}
+For each \(i\in I\), let \(g_i\ne0\) be an element of an abelian group \(G_i\). Let \(\eta_i\) have entry \(g_i\) at coordinate \(i\) of \(\prod_{j\in I}G_j\) and zero elsewhere. For every integer \(t\ge1\),
+\[
+ E_t(\eta)\le E_t(\delta_{\F_2})\le(2t-1)!!\,K^t.
+\]
+For fixed \(t\) the coefficient \((2t-1)!!\) is attained asymptotically as \(K\to\infty\) in characteristic two.
+\end{lemma}
+
+\begin{proof}
+If \(g_i\) has finite order \(m_i\), choose \(\xi_i\) uniformly among the complex \(m_i\)-th roots of unity. For infinite order choose it uniformly on the unit circle. Make the choices independently. The expectation of \(\xi_i^a\), for \(a\in\Z\), is the indicator of \(a g_i=0\). Expansion therefore gives
+\[
+ E_t(\eta)=\mathbb E\left|\sum_{i\in I}\xi_i\right|^{2t}.
+\]
+Each \(\xi_i\) has mean zero. Conditional on a partial sum of modulus \(a\), the squared modulus after adding the next phase has the form \(a^2+1+2aX\), with \(X\in[-1,1]\) of mean zero. By convexity, its \(t\)-th moment is bounded by the average at the endpoints,
+\[
+ \tfrac12\bigl((a+1)^{2t}+(a-1)^{2t}\bigr)=
+ \sum_{j=0}^t\binom{2t}{2j}a^{2j}.
+\]
+For a sum of independent uniform signs the same recursion is an equality. All coefficients are nonnegative. Induction on the number of summands, simultaneously for all moment orders (with zeroth moment \(1\)), bounds the phase moment by the sign moment. The latter equals \(E_t(\delta_{\F_2})\).
+
+In characteristic two each label in a contributing tuple of length \(2t\) has even multiplicity. Its positions admit a pairing, and there are \((2t-1)!!\) pairings and \(K^t\) assignments of labels to their pairs. For \(K\ge t\), assigning a different label to each pair gives \((2t-1)!!\,K(K-1)\cdots(K-t+1)\) distinct tuples, which proves the last assertion.
+\end{proof}
+
+\begin{lemma}[Choosing a dyadic order]\label{lem:nine}
+Suppose \(K,h\ge1\), \(A\ge0\), and \(K^t\le2^A B_t(h)\) for every power of two \(t\ge1\). With \(L=\log(h+1)\),
+\[
+ (\log K)^2\le9\max\{A,L\}L.
 \]
 \end{lemma}
 
 \begin{proof}
-Suppose for contradiction that $\mathcal{L}:=\{q\in T_{n+1}:a_{\gamma(q)}\ne 0\}$ is nonempty. Choose $v\in\mathcal{L}$ maximizing $\mathrm{key}_{n+1}(v)$, and evaluate $\mathrm{alt}_{n+1}(z\circ\gamma)=0$ at coordinate $\gamma(v)$:
+The odd integers from \(1\) to \(2t-1\) have arithmetic mean \(t\), so \((2t-1)!!\le t^t\). The binomial expansion of \((h+1)^{2t}\) contains the term \(2t h^{2t-1}\). Hence
 \[
-0 \;=\; \sum_{i\in I} a_i\, z_i(\gamma(v)).
+ K^t\le 2^A\bigl(t h^{2t-1}\bigr)^t\le 2^A(h+1)^{2t^2},
+ \qquad \log K\le A/t+2Lt.
 \]
-For every $i\ne\gamma(v)$ with $a_i\ne 0$, there exists $q\in\mathcal{L}$ with $\gamma(q)=i$. By maximality of $v$, $\mathrm{key}_{n+1}(q)\le\mathrm{key}_{n+1}(v)$, so the ordered-clique condition gives $U(i,\gamma(v))=U(\gamma(q),\gamma(v))\ne 0$ and therefore $z_i(\gamma(v))=0$. The sum collapses to $a_{\gamma(v)} z_{\gamma(v)}(\gamma(v))=0$, contradicting $a_{\gamma(v)}\ne 0$ and $z_{\gamma(v)}(\gamma(v))\ne 0$ in the field $D$. Hence $a_i=0$ in $D$ for every $i\in I$, meaning $\mathrm{alt}_{n+1}(\delta\circ\gamma)=0$.
-
-Splitting $T_{n+1}=T_n\sqcup T_n$ via $(x_i,y_i)=(\gamma(\mathrm{inl}\,i),\gamma(\mathrm{inr}\,i))$ when $\varepsilon_n(i)=1$ and $(\gamma(\mathrm{inr}\,i),\gamma(\mathrm{inl}\,i))$ when $\varepsilon_n(i)=-1$ bijects $\{\gamma:T_{n+1}\to I:\mathrm{alt}_{n+1}(\delta\circ\gamma)=0\}$ onto the $2^n$-th additive energy of $\delta$, giving $Z_{\mathrm{ord}}(0,n+1)\le E_{2^n}(\delta)$. Finally, since $\pm 1\ne 0$ in $D$, any label occurring in such a $\gamma$ must occur at least twice, so $\gamma$ uses at most $|T_{n+1}|/2=2^n$ distinct labels. Encoding $\gamma$ by a padded list of $2^n$ labels and a map $T_{n+1}\to[2^n]$ yields $E_{2^n}(\delta)\le K^{2^n}(2^n)^{2^{n+1}}$.
+For \(A<L\), taking \(t=1\) gives \(0\le\log K\le A+2L<3L\). For \(A\ge L\), take the largest power of two \(t\le\sqrt{A/L}\), so \(Lt^2\le A<4Lt^2\). The two terms in the upper bound then satisfy
+\[
+ 9AL-(A/t+2Lt)^2=\frac{(A-Lt^2)(4Lt^2-A)}{t^2}\ge0.\qedhere
+\]
 \end{proof}
-
-\subsection{Proof of Theorem~\ref{thm:master}}
 
 \begin{proof}[Proof of Theorem~\ref{thm:master}]
-\emph{Part (i).} By the sign-splitting bijection of Lemma~\ref{lem:terminal}, $E_{2^n}(z)=|\{f:T_{n+1}\to I:\mathrm{alt}_{n+1}(z\circ f)=0\}|$. Identifying each label $i\in I$ with the $0$-level ordered clique $\bullet\mapsto i$ (since $U_{ii}\ne 0$) gives $E_{2^n}(z)\le Z_{\mathrm{ord}}(n+1,0)$. Factoring $U$ through its rank $h=\rank_F(U)$, iterating Lemma~\ref{lem:merge} $n+1$ times (summing exponents $\sum_{m=0}^n 2^{n-m}(2^m)^2 = 2^n(2^{n+1}-1)=\binom{2^{n+1}}{2}$), and applying Lemma~\ref{lem:terminal} yields $E_{2^n}(z)\le h^{\binom{2^{n+1}}{2}}E_{2^n}(\delta)\le \Lambda_{\mathrm{sharp}}(h,n)K^{2^n}$. For any $1\le k\le 2^n$, padding both sides of a $k$-collision by an arbitrary tuple in $I^{2^n-k}$ gives $K^{2^n-k}E_k(z)\le E_{2^n}(z)$, yielding both claims (and dividing by $K^{2^n-k}>0$ for the second). Equality holds at $h=1$, $k=2^n$ when $U=J$ and $z=\delta$. Identical tuples $(p,p)$ give $K^k\le Q_k\le E_k$. When $D$ is an arbitrary abelian group, any symmetric-support flag embeds ordered cliques into full cliques, where a singleton label contributes $\pm z_\ell(\ell)\ne 0$ directly without field multiplication; symmetrizing $S_{ij}=U_{ij}U_{ji}$ replaces $h$ by $h^2$ in general.
-
-\emph{Part (ii).} From $z_i=c-\phi(w_i)$ we have $E_k(w)\le E_k(z)\le \Lambda_{\mathrm{sharp}}(h,n)K^k$. Applying Cauchy--Schwarz over the nonempty fibres of $\sum_{j=1}^k w(x_j)\in S_k(w)$ (finite since $I$ is finite) gives $(K^k)^2 \le |S_k(w)|\,E_k(w)\le |S_k(w)|\,\Lambda_{\mathrm{sharp}}(h,n)\,K^k$; dividing by $K^k>0$ yields $K^k\le |S_k(w)|\Lambda_{\mathrm{sharp}}(h,n)$ (and $\le |H|\Lambda_{\mathrm{sharp}}(h,n)$ for finite $H$). For $B,T\in D^{I\times I}$ over finite $D$, setting $Z=T-B$ gives $\rank_D(Z)\le\rank_D T+\rank_D B$ and $H=D^{\rank_D Z}$.
-
-\emph{Part (iii).} Factoring $Z$ over $D$ gives $K^{2^n}\le |D|^{\rank_D Z}\Lambda_{\mathrm{sharp}}(h,n)$ for every $n\ge 0$. Put $A=\lceil\log_2(|D|^{\rank_D Z})\rceil$, $L=\bits(h)\ge 1$ (so $h<2^L$), and $g=\lfloor\log_2 K\rfloor$ (assuming $K\ge 1$, else the claim is trivial). Then $2^g\le K$ and $K^{2^n}\le 2^A\Lambda_{\mathrm{sharp}}(h,n)$ for all $n\ge 0$.
-
-We first claim that $\Lambda_{\mathrm{sharp}}(h,n)^9 \le 2^{20 L t^2}$ for every $n\ge 0$, where $t=2^n$ and $c=\binom{2t}{2}=2t^2-t$. Observe by induction on $n$ that $2n\le t$ and $3n\le t+2$ for all $n\ge 0$. Since $\Lambda_{\mathrm{sharp}}(h,n)^9=(h^9)^c\,2^{18nt}$, it suffices to find $B\ge 0$ with $h^9\le 2^B$ and $Bc+18nt\le 20Lt^2$:
-\begin{itemize}[nosep,leftmargin=1.8em]
-\item $L=1$: then $h\le 1$, and $B=0$ gives $18nt\le 9t^2\le 20t^2$.
-\item $L=2$: then $h\le 3$, and $3^9=19{,}683\le 32{,}768=2^{15}$, so $B=15$ gives $15(2t^2-t)+18nt\le 39t^2-15t\le 40t^2=20Lt^2$.
-\item $L\ge 3$: then $h<2^L$ allows $B=9L$, and $18n\le 6(t+2)\le 3(2t+9)\le (2t+9)L$, so $9L(2t^2-t)+18nt = 18Lt^2 + t(18n-9L)\le 20Lt^2$.
-\end{itemize}
-Now optimize $n$:
-\begin{itemize}[nosep,leftmargin=1.8em]
-\item If $9A\le 40L$, then $n=0$ gives $2^g\le K\le 2^A h\le 2^{A+L}$, so $g\le A+L$ and $9g^2\le 9A^2+18AL+9L^2\le (40+18)AL+9L^2\le 67\max(A,L)L\le 90\max(A,L)L$, giving $g^2\le 10\max(A,L)L$.
-\item If $9A>40L$, choose the least $n\ge 0$ with $9A\le 40L(2^n)^2$, and put $t=2^n$ and $x=40Lt^2$; minimality gives $9A\le x\le 36A$. Raising $2^{gt}\le K^t\le 2^A\Lambda_{\mathrm{sharp}}(h,n)$ to the ninth power yields $2^{9gt}\le 2^{9A+20Lt^2}$, so $18gt\le 18A+x$. Because $(x-9A)(36A-x)\ge 0$, we obtain
+Write \(t=2^n\). Every label is a one-leaf ordered clique, and the sign splitting in Lemma~\ref{lem:terminal} gives \(E_t(z)=Z_{\ord}(n+1,0)\). Apply Lemma~\ref{lem:merge} successively for block lengths \(1,2,\ldots,2^n\). The exponent of \(h\) is
 \[
-(18gt)^2 \;\le\; (18A+x)^2 \;=\; 81Ax - (x-9A)(36A-x) \;\le\; 81A(40Lt^2) \;=\; 3240\,ALt^2,
+ \sum_{m=0}^n 2^{n-m}(2^m)^2=2^n(2^{n+1}-1)=\binom{2t}{2}.
 \]
-and dividing by $18^2 t^2=324t^2$ yields $g^2\le 10AL=10\max(A,L)L$.
-\end{itemize}
-When $F$ is also finite, off-diagonal disjointness is symmetric between $U$ and $Z$, yielding the minimum over both directions. The abelian-subgroup bound follows identically with $h^2$.
+For example, at \(t=4\) the three joins contribute \(4,8,16\), accounting for all \(28\) pairs of leaves. Lemma~\ref{lem:terminal} now gives \(E_t(z)\le h^{\binom{2t}{2}}E_t(\delta)\). Appending the same arbitrary tuple of length \(t-k\) to both sides of a \(k\)-collision gives \(K^{t-k}E_k(z)\le E_t(z)\). This proves \eqref{eq:energy}, and Lemma~\ref{lem:moment} with \(g_i=1\) in the additive group of \(D\) gives the upper bound in \eqref{eq:moment}. Identical tuples supply its lower bound because every loop is marked. For \(U\) the all-ones matrix and \(z_i=\delta_i\), the two sides of \eqref{eq:energy} agree when \(k=t\).
+
+If \(z_i=c-\phi(w_i)\), an equality of two \(k\)-term sums of the \(w_i\) gives one for the \(z_i\). Cauchy--Schwarz applied to the representation counts of the sums gives
+\[
+ K^{2k}\le |S_k(w)|E_k(w)\le |S_k(w)|E_k(z)\le |S_k(w)| B_t(h)K^k.
+\]
+Dividing by \(K^k\) proves \eqref{eq:affine}. For finite \(H\), take \(k=t\) and use \(|S_t(w)|\le|H|\) for each power of two. Lemma~\ref{lem:nine} gives \eqref{eq:nine}. Finally take \(H\) to be the row space of \(Z\), \(w_i=-z_i\), \(c=0\), and \(\phi\) the inclusion. Then \(|H|=|D|^{\rank_D Z}\). The diagonal and off-diagonal hypotheses are symmetric in \(U,Z\), so both bounds hold when both fields are finite.
 \end{proof}
 
-\begin{remark}[Asymptotically optimal double-factorial prefactor]
-As an analytic deduction from the Lean-verified inequality $K^{t-k}E_k(z)\le h^{\binom{2t}{2}}E_t(\delta)$, one obtains the sharper uniform prefactor $E_k(z)\le (2t-1)!!\,h^{\binom{2t}{2}}K^k$ ($t=2^n\ge k$). Indeed, taking i.i.d.\ uniform complex roots of unity $\xi_1,\dots,\xi_K$ of order $\operatorname{char}(D)$ (or uniform phases on $S^1$ in characteristic~$0$), orthogonality gives $E_t(\delta)=\mathbb{E}\bigl|\sum_{i=1}^K \xi_i\bigr|^{2t}$. Conditional on a partial sum $S$ of modulus $a$, the next factor is $(a^2+1+2aX)^t$ with $X\in[-1,1]$ of mean~$0$; convexity on $[-1,1]$ bounds its expectation by the chord average $\tfrac{1}{2}((a+1)^{2t}+(a-1)^{2t})=\sum_{j=0}^t\binom{2t}{2j}a^{2j}$ with nonnegative coefficients, so induction on $K$ bounds every field's basis energy by the characteristic-$2$ value $E_t(\delta_{\F_2})$. In characteristic~$2$, each surviving $2t$-tuple has even label multiplicities and admits a pairing of its $2t$ positions, yielding $E_t(\delta_{\F_2})\le (2t-1)!!\,K^t$ (matching the asymptotic $(2t-1)!!\,K(K-1)\cdots(K-t+1)$ at $h=1$).
-\end{remark}
+\begin{corollary}[Abelian test groups]\label{cor:group}
+Let \(D\) be an abelian group and \(z_i\in D^I\) satisfy the same diagonal and off-diagonal conditions against \(U\) over \(F\). Use \(h_*=\rank_F U\) if \(\supp U\) is symmetric and \(h_*=(\rank_F U)^2\) in general. Then \(E_k(z)\le B_t(h_*)K^k\) for \(1\le k\le t\) and dyadic \(t\). If \(z_i=c-\phi(w_i)\) as in Theorem~\ref{thm:master}\textup{(ii)}, then \(K^k\le |S_k(w)|B_t(h_*)\). For finite \(H\), \eqref{eq:nine} holds with \(A=\log|H|\) and \(L=\log(h_*+1)\).
+\end{corollary}
 
-\section{Composite-Modulus Matching Vectors and Set Systems}\label{sec:apps}
+\begin{proof}
+For symmetric support every two distinct labels in a terminal ordered clique are marked in both directions. On the coordinates used by the clique, the restricted rows of \(z\) are therefore diagonal. A terminal relation forces \(c_i z_i(i)=0\) for each label \(i\), where \(c_i\) is its signed integer multiplicity. Its labelling thus gives a collision of the coordinate vectors \(\eta_i\) with \(g_i=z_i(i)\) from Lemma~\ref{lem:moment}. The merge, padding, and sumset arguments use only the additive group of the rows and go through with this terminal estimate. For a general support replace \(U\) by the symmetric matrix \(U'_{ij}=U_{ij}U_{ji}\). Its diagonal is nonzero, its support is contained in that of \(U\), and multiplying rank factorizations entrywise gives \(\rank_F U'\le(\rank_F U)^2\).
+\end{proof}
 
-\subsection{Prime-power Lucas indicator and box-feature rank}
+\section{Matching vectors and restricted intersections}\label{sec:apps}
+
+\subsection{Detecting a residue modulo a prime power}
+
+In a matching-vector family modulo \(2p^e\) with \(p\) an odd prime, every off-diagonal inner product divisible by \(p^e\) is odd. To exploit the parity test it remains to represent that divisibility condition by a matrix of controlled rank over \(\F_p\). Ordinary dot products over \(\F_p\) lose the higher base-\(p\) digits. A coefficient of \((1+X)^x\) retains the residue we need.
 
 \begin{lemma}[Shifted Lucas indicator]\label{lem:lucas}
-Let $p$ be a prime, $e\ge 1$, and $r\in\N$. Let $\mathrm{off}(p^e,r)\in\{0,\dots,p^e-1\}$ be the least nonnegative residue of $-r\pmod{p^e}$, and define $\beta_{p,e,r}:\N\to\F_p$ by
+Let \(P=p^e\), with \(p\) prime and \(e\ge1\), and put \(s=P-1\). For a residue \(r\bmod P\), let \(b_r\in\{0,\ldots,P-1\}\) represent \(-r\). Then
 \[
-\beta_{p,e,r}(x) \;:=\; \binom{x + \mathrm{off}(p^e,r) + p^e - 1}{p^e - 1} \bmod p.
+ \beta_{p,e,r}(x)=\binom{x+b_r+s}{s}\bmod p
+   =\mathbf1_{\{x\equiv r\bmod P\}}\quad(x\in\N).
 \]
-Then $\beta_{p,e,r}(x)=1$ if $x\equiv r\pmod{p^e}$, and $\beta_{p,e,r}(x)=0$ otherwise.
 \end{lemma}
+\begin{proof}
+In \(\F_p[X]\) one has \((1+X)^P=1+X^P\). The coefficient of \(X^s\) in \((1+X)^y\) therefore equals its coefficient in \((1+X)^{y\bmod P}\). This is \(1\) if \(y\bmod P=s\), and \(0\) for every smaller residue. Take \(y=x+b_r+s\).
+\end{proof}
+
+\begin{lemma}[Coefficient rank bound]\label{lem:box}
+Let \(F\) be a field, \(d,s\ge0\), \(u_i,v_j\in\N^d\), and \(P_j\in F[X]\). The matrix
+\[
+ M_{ij}=[X^s]\bigl(P_j(X)(1+X)^{\langle u_i,v_j\rangle}\bigr)
+\]
+has rank at most \(\binom{d+s}{s}\) over \(F\). In particular the matrix with entries \(\beta_{p,e,r_j}(\langle u_i,v_j\rangle)\) has rank at most \(\binom{d+p^e-1}{p^e-1}\) over \(\F_p\), with arbitrary column residues \(r_j\).
+\end{lemma}
+\begin{proof}
+For each column \(j\), put \(D_{j\ell}(X)=(1+X)^{v_{j\ell}}-1\), which is divisible by \(X\). Expand \((1+X)^{\langle u_i,v_j\rangle}=\prod_{\ell=1}^d(1+D_{j\ell}(X))^{u_{i\ell}}\). For \(\alpha\in\N^d\) write \(|\alpha|=\sum_\ell\alpha_\ell\). Taking the indicated coefficient gives
+\[
+ M_{ij}=\sum_{|\alpha|\le s}
+ \left(\prod_{\ell=1}^d\binom{u_{i\ell}}{\alpha_\ell}\right)
+ [X^s]\!\left(P_j(X)\prod_{\ell=1}^dD_{j\ell}(X)^{\alpha_\ell}\right).
+\]
+The omitted terms are divisible by \(X^{s+1}\). For each of the \(\binom{d+s}{s}\) indices \(\alpha\), the first factor depends only on \(i\) and the coefficient only on \(j\). For the last assertion take \(s=p^e-1\) and \(P_j(X)=(1+X)^{b_{r_j}+s}\).
+\end{proof}
+
+We use the widths
+\[
+ w_{\rm box}(d,p^e)=\binom{d+p^e-1}{p^e-1},\qquad
+ w_{\rm prime}(d,p)=1+\binom{d+p-2}{p-1},
+\]
+with \(\binom ab=0\) for \(0\le a<b\). The second width is available for the zero residue at \(e=1\). Indeed \(1-\langle u_i,v_j\rangle^{p-1}\) over \(\F_p\) is its indicator, and the homogeneous term uses at most \(\binom{d+p-2}{p-1}\) monomials in the row coordinates. At \(d=0\) this term is zero.
+
+\subsection{Matching-vector families}
+
+\begin{theorem}\label{thm:mvf}
+Let \(p,q\) be distinct primes, \(e\ge1\), and \(d\ge0\). In each part below let \(t\ge k\ge1\) with \(t\) a power of two.
+\begin{enumerate}
+\item Let \(p\) be odd. For an unrestricted matching-vector family in \((\Z/2p^e\Z)^d\) set \(w=w_{\rm box}(d,p^e)\), using \(w=w_{\rm prime}(d,p)\) when \(e=1\). With \(L=\log(w+1)\),
+\begin{equation}
+ K^k\le 2^d B_t(w),\qquad (\log K)^2\le 9\max\{d,L\}L.\label{eq:unrestricted}
+\end{equation}
+In particular, at modulus six,
+\begin{equation}
+ (\log K)^2\le18(d+1)\log(d+1).\label{eq:six}
+\end{equation}
+Uniformly for \(d\ge1\) and \(s=p^e-1\),
+\begin{equation}
+ \log K=O\!\left(\sqrt{ds\log(2+d/s)}+s\log(2+d/s)\right).\label{eq:growing}
+\end{equation}
+\item Let \(M_{ij}=\langle u_i,v_j\rangle\) for \(u_i,v_j\in\N^d\). For each \(j\) fix \(r_j\bmod p^e\), \(c_j\in\F_q\), and for each \(i\) fix \(a_i\in\F_q^\times\). Suppose
+\begin{align*}
+ M_{ii}&\equiv r_i\pmod {p^e}, & M_{ii}&\not\equiv a_i c_i\pmod q,\\
+ i\ne j,\quad M_{ij}&\equiv r_j\pmod {p^e}
+ &\Longrightarrow\quad M_{ij}&\equiv a_i c_j\pmod q.
+\end{align*}
+With \(w=w_{\rm box}(d,p^e)\) and \(L=\log(w+1)\), we have
+\begin{equation}
+ K^k\le q^d B_t(w),\qquad (\log K)^2\le9\max\{d\log q,L\}L.\label{eq:fibre}
+\end{equation}
+If \(e=1\) and every \(r_j=0\bmod p\), one may use \(w_{\rm prime}(d,p)\).
+\item Let \(p,q\mid m\) and \(M_{ij}=\langle u_i,v_j\rangle\) for \(u_i,v_j\in(\Z/m\Z)^d\). Suppose there are \(\alpha_j\in\F_p\), \(c_j\in\F_q\) such that each \(M_{ii}\) avoids both \(\alpha_i\bmod p\) and \(c_i\bmod q\), while for each \(i\ne j\) at least one of
+\[
+ M_{ij}\equiv\alpha_j\pmod p,\qquad M_{ij}\equiv c_j\pmod q
+\]
+holds. Then \eqref{eq:fibre} holds with \(w=d+1\).
+\end{enumerate}
+\end{theorem}
 
 \begin{proof}
-For any $0\le h<p^e$ and $y\in\N$, Vandermonde's identity gives $\binom{p^e+y}{h}=\sum_{i=0}^h\binom{p^e}{i}\binom{y}{h-i}\equiv \binom{y}{h}\pmod{p}$, since $p\mid\binom{p^e}{i}$ for every $1\le i<p^e$. Induction yields $\binom{a}{h}\equiv \binom{a\bmod p^e}{h}\pmod{p}$ for all $a\in\N$. Put $a=x+\mathrm{off}(p^e,r)+p^e-1$ and $h=p^e-1$. Then $a\bmod p^e = h$ iff $x\equiv r\pmod{p^e}$, giving $\binom{h}{h}=1$; otherwise $a\bmod p^e < h$, giving $0$.
+For part~\textup{(ii)} take \(U_{ij}=\beta_{p,e,r_j}(M_{ij})\) over \(\F_p\). For the test in the other field put
+\[
+ w_i'=a_i^{-1}(u_i\bmod q)\in\F_q^d,\qquad
+ \phi(w)_j=\langle w,v_j\bmod q\rangle,\qquad z_i=c-\phi(w_i').
+\]
+Here \(c=(c_j)_{j\in I}\). The diagonal satisfies \(U_{ii}=1\) and \(z_i(i)=c_i-a_i^{-1}M_{ii}\ne0\) in \(\F_q\). For \(i\ne j\), a nonzero \(U_{ij}\) gives \(M_{ij}=a_i c_j\) in \(\F_q\), so \(z_i(j)=0\). Lemma~\ref{lem:box} bounds the rank of \(U\). Theorem~\ref{thm:master}\textup{(ii)} with \(H=\F_q^d\) now gives \eqref{eq:fibre}. The Fermat indicator above gives the stated reduction in width.
+
+For part~\textup{(i)} lift the coordinates to nonnegative integers and take \(q=2\), \(a_i=c_j=1\), \(r_j=0\) in part~\textup{(ii)}. An off-diagonal multiple of \(p^e\) must be odd since it is nonzero modulo \(2p^e\). This proves \eqref{eq:unrestricted}. At \(p=3,e=1\) the width is \(w=1+\binom{d+1}{2}=\sum_{j=0}^2\binom dj\le2^d\). For \(d\ge1\), \(w+1\le(d+1)^2\), so \(L\le2\log(d+1)\) and \(\max\{d,L\}\le d+1\). This proves \eqref{eq:six}. At \(d=0\) all products vanish and \(K=1\).
+
+For arbitrary \(e\), the width in part~\textup{(i)} is at most \(\binom{d+s}{s}\le(\mathrm e(1+d/s))^s\). Thus \(L=O(s\log(2+d/s))\) with an absolute constant. Taking square roots in \eqref{eq:unrestricted} proves \eqref{eq:growing}. The same calculation in \eqref{eq:fibre} gives \(O(\sqrt{d(\log q)s\log(2+d/s)}+s\log(2+d/s))\) in part~\textup{(ii)}.
+
+For part~\textup{(iii)} put \(U_{ij}=\alpha_j-(M_{ij}\bmod p)\) and \(z_i(j)=c_j-(M_{ij}\bmod q)\). The hypotheses give the diagonal and support conditions. The expansion \(U_{ij}=1\cdot\alpha_j+\sum_{\ell=1}^d(-u_{i\ell})v_{j\ell}\) over \(\F_p\) gives rank at most \(d+1\). For the affine representation take \(w_i'=u_i\bmod q\), the dot-product map \(\phi\) above, and \(H=\F_q^d\).
 \end{proof}
 
-\begin{lemma}[Carry-sensitive box-feature expansion]\label{lem:box}
-Let $F$ be any field, $d,h\ge 0$, $u,v:I\to\N^d$, and $P_j\in F[X]$ ($j\in I$). Then the $I\times I$ matrix with entries
+For fixed \(p^e\), \eqref{eq:growing} gives \(\log K=O_{p^e}(\sqrt{d\log(2+d)})\). More generally \(p^e=o(d)\) gives \(\log K=o(d)\), since \(x\log(2+1/x)\to0\) as \(x\downarrow0\). If \(p^e\asymp d^{1-\varepsilon}\) with \(0<\varepsilon<1\) fixed, the two terms of \eqref{eq:growing} are \(O(d^{1-\varepsilon/2}\sqrt{\log d})\) and \(O(d^{1-\varepsilon}\log d)\), respectively. In particular \(\log K=o(d/\log d)\).
+
+For an ordinary matching family modulo \(p^e q\), all diagonal residues are zero. Part~\textup{(ii)} allows the off-diagonal multiples of \(p^e\) to take one nonzero \(q\)-residue per column (take \(a_i=1\)), or to have residues factoring by their endpoints as \(a_ic_j\), with \(a_i,c_j\ne0\). In both cases the assertion holds for every \(e\). If a single global set \(S\) permits at most one multiple of \(p^e\), it can contain up to \((p^e-1)q+1\) nonzero residues. The columnwise condition permits different residues in different columns.
+
+\paperpart{Canonical families.}
+For \(m=pq\), the three nonzero CRT pairs with coordinates in \(\{0,1\}\) are \((1,0),(0,1),(1,1)\). The corresponding matching families satisfy part~\textup{(iii)} with \(\alpha_j=c_j=1\). At \(m=6\), let \(A,B\) be the unshifted binary and ternary inner-product tables and put \(a=\rank_{\F_2} A\), \(b=\rank_{\F_3} B\). Taking \(U=J-A\), with \(J\) the all-ones matrix, gives \(\rank_{\F_2} U\le a+1\). For the test rows \(z_i=\mathbf1-B_i\) take \(H\) to be the row space of \(B\), \(w_i=B_i\), and \(\phi\) the inclusion. Its size is \(3^b\). Exchanging the two tables in this affine argument gives
 \[
-M_{ij} \;:=\; [X^h]\Bigl(P_j(X)\,(X+1)^{\langle u_i,v_j\rangle}\Bigr)
+ K^k\le\min\bigl\{3^b B_t(a+1),\;2^a B_t(b+1)\bigr\}.
 \]
-has rank at most $\binom{d+h}{d}$ over $F$. In particular, for every prime $p$, $e\ge 1$, and $r:I\to\N$, the indicator matrix $U_{ij}=\beta_{p,e,r_j}(\langle u_i,v_j\rangle)$ over $\F_p$ satisfies $\rank_{\F_p}(U)\le\binom{d+p^e-1}{d}$.
-\end{lemma}
+At \(m=511=7\cdot73\), Efremenko's three-query construction uses a three-monomial decoding polynomial for \(S=\{1,147,365\}\)~\cite[preprint, Example~3.7]{Efremenko2009}. These are the same three CRT pairs, so the family underlying that construction falls under part~\textup{(iii)}. The fourth inner-product residue is the diagonal zero. In the matching-vector code of block length \(m^d\), the decoding polynomial determines the number of queries~\cite{Efremenko2009,DGY2011}. The two-server private information retrieval construction of Dvir and Gopi further uses derivatives~\cite{DvirGopi2015}.
+
+\subsection{Restricted intersections on the Boolean cube}
+
+Suppose \(A_i,B_j\subseteq[n]\) and a column residue \(r_j\) is prescribed modulo \(2p^e\). Appending one coordinate to each incidence vector gives
+\[
+ \big\langle(\mathbf1_{A_i},1),(\mathbf1_{B_j},-r_j)\big\rangle
+   =|A_i\cap B_j|-r_j.
+\]
+Thus the asymptotic size bound for the set pairs below already follows from the unrestricted matching-vector theorem in dimension \(n+1\). Working on the Boolean cube gives a smaller rank bound for the indicator itself. Write \(W(n,s)=\sum_{j=0}^s\binom nj\).
+
+\begin{theorem}[Restricted intersections]\label{thm:sets}
+Let \(p\) be an odd prime, \(e\ge1\), \(s=p^e-1\), and \(n\ge0\). Suppose that \(A_i,B_i\subseteq[n]\), \(r_i\in\N\), and
+\[
+ |A_i\cap B_i|\equiv r_i\pmod {2p^e},\qquad
+ |A_i\cap B_j|\not\equiv r_j\pmod {2p^e}\quad(i\ne j).
+\]
+For dyadic \(t\ge k\ge1\), put \(W=W(n,s)\) and \(L=\log(W+1)\). Then
+\[
+ K^k\le 2^n B_t(W),\qquad
+ (\log K)^2\le 9\max\{n,L\}L
+ \le 9(n+1)\bigl(1+s\log(n+1)\bigr).
+\]
+In particular \(\log K=O_{p^e}(\sqrt{n\log(2+n)})\) for each fixed \(p^e\).
+\end{theorem}
 
 \begin{proof}
-We induct on $d$ to expand $[X^h]\bigl(P(X)(X+1)^{\sum_{\ell=1}^d u_\ell v_\ell}\bigr)$ as a bilinear sum over $\mathcal{B}(d,h)=\{(j_1,\dots,j_d)\in\N^d : \sum_{\ell=1}^d j_\ell \le h\}$, of cardinality $\binom{d+h}{d}$. For $d=0$, $\mathcal{B}(0,h)$ is a singleton and the value is $[X^h]P(X)\cdot 1$. For $d\to d+1$, write $(X+1)^{u_0}=1+X Q(X)$ with $Q(X)=((X+1)^{u_0}-1)/X\in F[X]$, and put $R(X)=(X+1)^{\sum_{\ell=1}^d u_\ell v_\ell}$. By the binomial theorem,
-\[
-[X^h]\bigl(P(X)R(X)(1+XQ(X))^{v_0}\bigr)
-\;=\; \sum_{j=0}^{h} \binom{v_0}{j}\,[X^{h-j}]\bigl(P(X)Q(X)^j R(X)\bigr),
-\]
-since terms with $j>v_0$ vanish. Applying the induction hypothesis to $P(X)Q(X)^j$ with budget $h-j$ expresses the sum over $j\in\{0,\dots,h\}$ and $t\in\mathcal{B}(d,h-j)$ as a product of a factor in $(u,P)$ times $\binom{v_0}{j}$ times a factor in the tail of $v$. Thus $\rank_F(M)\le|\mathcal{B}(d,h)|=\binom{d+h}{d}$. Setting $F=\F_p$, $h=p^e-1$, and $P_j(X)=(X+1)^{\mathrm{off}(p^e,r_j)+h}$ gives $[X^h](P_j(X)(X+1)^{\langle u_i,v_j\rangle})=\beta_{p,e,r_j}(\langle u_i,v_j\rangle)$.
+Use \(U_{ij}=\beta_{p,e,r_j}(|A_i\cap B_j|)\) over \(\F_p\) and \(z_i(j)=1+r_j-|A_i\cap B_j|\) over \(\F_2\). Both diagonals equal \(1\). If \(i\ne j\) and \(U_{ij}=1\), the intersection has residue \(r_j\bmod p^e\) and the opposite parity from \(r_j\). Hence \(z_i(j)=0\). For the affine representation use \(w_i=\mathbf1_{A_i}\in\F_2^n\), \(\phi(w)_j=\langle w,\mathbf1_{B_j}\rangle\), and \(c_j=1+r_j\bmod2\).
+
+Put \(c'_j=b_{r_j}+s\) with \(b_{r_j}\) from Lemma~\ref{lem:lucas}. Vandermonde's identity, followed by counting the subsets of \(A_i\cap B_j\), gives the factorization
+\begin{equation}
+ \binom{|A_i\cap B_j|+c'_j}{s}
+ =\sum_{\substack{T\subseteq[n]\\ |T|\le s}}
+   \mathbf1_{T\subseteq A_i}\binom{c'_j}{s-|T|}\mathbf1_{T\subseteq B_j}.
+ \label{eq:boolean}
+\end{equation}
+Reducing modulo \(p\) shows \(\rank_{\F_p}U\le W\). Theorem~\ref{thm:master}\textup{(ii)} gives the first two bounds. Finally \(W\le 2^n\), and \(W\le(n+1)^s\) by listing each subset in increasing order and padding to length \(s\) with zeroes. Thus \(L\le n+1\) and \(L\le1+s\log(n+1)\).
 \end{proof}
 
-\subsection{Proofs of Theorems~\ref{thm:mvf},~\ref{thm:sets}, Proposition~\ref{prop:flag-sharp}, and Corollary~\ref{cor:codiag}}
-
-\begin{proof}[Proof of Theorem~\ref{thm:mvf}]
-\emph{Parts (ii) and (i).} Under the hypothesis of Part~(ii), define
+\begin{proposition}[Exact rank on the Boolean cube]\label{prop:flag-sharp}
+Let \(F\) be any field and let \(\mathcal L_{n,s}=\{T\subseteq[n]:|T|\le s\}\). The inclusion matrix \((\mathbf1_{T_j\subseteq T_i})_{i,j}\) of any family of distinct subsets has determinant \(1\). For every \(c\in\N\),
 \[
-U_{ij} \;=\; \beta_{p,e,r_j}(\langle u_i,v_j\rangle)\in\F_p,
-\qquad
-z_i(j) \;=\; c_j - (\langle u_i,v_j\rangle\bmod q)\in\F_q.
+ \rank_F\!\left(\binom{|T\cap T'|+c}{s}\right)_{T,T'\in\mathcal L_{n,s}}
+ =\#\left\{T\in\mathcal L_{n,s}:\binom c{s-|T|}\ne0\textup{ in }F\right\}.
 \]
-By Lemma~\ref{lem:lucas}, $U_{ii}=1\ne 0$ and $z_i(i)\ne 0$, while for $i\ne j$, $U_{ij}\ne 0$ implies $\langle u_i,v_j\rangle\equiv r_j\pmod{p^e}$ and hence $z_i(j)=0$. Writing $z_i=c-\phi(w_i)$ with $w_i=u_i\bmod q\in\F_q^d$, Theorem~\ref{thm:master}(ii)--(iii) and Lemma~\ref{lem:box} give both displayed inequalities.
+In particular, for any prime \(p\) and \(e\ge1\), the matrix of
+\(\beta_{p,e,0}(|A\cap B|)\) on the full cube \(A,B\subseteq[n]\) has rank exactly \(W(n,p^e-1)\) over \(\F_p\).
+\end{proposition}
 
-For unrestricted modulo-$2p^e$ families, lift coordinates to $\{0,\dots,2p^e-1\}\subset\N$ and apply the above with $q=2$, $r_j=0$, and $c_j=1$ (using $\gcd(2,p^e)=1$). For $e=1$, the Fermat flag $U_{ij}=1-\langle u_i\bmod p,v_j\bmod p\rangle^{p-1}\in\F_p$ expands into $1$ plus the $\multichoose{d}{p-1}$ degree-$(p-1)$ monomials, giving $\rank_{\F_p}(U)\le w_{\mathrm{prime}}(d,p)$. In the twisted case $\langle u_i,v_j\rangle\equiv a_i c_j\pmod{q}$, rescale $w_i:=a_i^{-1}(u_i\bmod q)$ and set $z_i(j):=c_j-a_i^{-1}(\langle u_i,v_j\rangle\bmod q)$; then $z_i(i)=c_i\ne 0$ and $z_i(j)=0$ whenever $i\ne j$ and $p\mid\langle u_i,v_j\rangle$, giving the same bound via Theorem~\ref{thm:master}(ii). For unrestricted modulo-$6$, observe that $H:=w_{\mathrm{prime}}(d,3)=1+\multichoose{d}{2}=W(d,2)$ for all $d\ge 0$ (both equal $1$ at $d=0$ and $1+d+\binom{d}{2}$ for $d\ge 1$). Since $W(d,2)\le 2^d$, we have $\bits(H)\le d+1$ and hence $\max(d,\bits(H))\le d+1$. Moreover, $W(d,2)\le (d+1)^2 < 2^{2\bits(d+1)}$, so $\lfloor\log_2 H\rfloor < 2\bits(d+1)$ and $\bits(H)\le 2\bits(d+1)$. Plugging both into $(\lfloor\log_2 K\rfloor)^2\le 10\max(d,\bits(H))\bits(H)$ gives $(\lfloor\log_2 K\rfloor)^2\le 20(d+1)\bits(d+1)$. For growing primes ($d\ge 1$, $s=p-1$), Pascal's identity gives $w_{\mathrm{prime}}(d,p)=1+\binom{d+s-1}{s}\le\binom{d+s}{s}\le (e(1+d/s))^s$, so $\bits(w_{\mathrm{prime}}(d,p))=O(s\log(2+d/s))$, yielding the stated uniform bound.
+\begin{proof}
+Order the sets by size. Their inclusion matrix is block lower triangular with identity diagonal blocks, proving the determinant assertion. On \(\mathcal L_{n,s}\) let \(V\) be this inclusion matrix. Formula~\eqref{eq:boolean} writes the shifted binomial matrix as
+\(V\operatorname{diag}(\binom c{s-|T|})V^\top\).
+Since \(V\) is invertible, the nonzero diagonal weights count the rank.
 
-\emph{Part (iii).} Set $U_{ij}=a_j-\langle u_i\bmod p,v_j\bmod p\rangle\in\F_p$ and $z_i(j)=c_j-\langle u_i\bmod q,v_j\bmod q\rangle\in\F_q$. Expanding $U_{ij}=1\cdot a_j + \sum_{\ell=1}^d (-u_{i\ell})v_{j\ell}$ factors $U$ through $d+1$ features, so $\rank_{\F_p}(U)\le d+1$. By hypothesis $U_{ii}\ne 0$, $z_i(i)\ne 0$, and $U_{ij}\ne 0\Rightarrow z_i(j)=0$ for $i\ne j$; applying Theorem~\ref{thm:master}(ii)--(iii) gives both inequalities. For canonical $\{1,3,4\}$ modulo-$6$ families, $U=J-A$ over $\F_2$ (rank $\le a+1$) and $V=J-B$ over $\F_3$ (rank $\le b+1$) have nonzero diagonals and disjoint off-diagonal supports; applying Theorem~\ref{thm:master}(iii) in both directions yields the stated minimum.
+At residue zero take \(s=p^e-1\) and \(c=s\). All coefficients \(\binom sj\) are nonzero modulo \(p\) for \(0\le j\le s\). Indeed, in \(\F_p[X]\) one has \((1+X)^{s+1}=1+X^{s+1}\), so the coefficients of \((1+X)^s\) alternate starting with \(1\). The principal submatrix on \(\mathcal L_{n,s}\) therefore has rank \(W(n,s)\), and \eqref{eq:boolean} gives the same upper bound on the full cube.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:sets}]
-Put $U_{ij}=\beta_{p,e,r_j}(|A_i\cap B_j|)\in\F_p$ and $z_i(j)=(1+r_j-|A_i\cap B_j|)\bmod 2\in\F_2$. By Lemma~\ref{lem:lucas} and $\gcd(2,p^e)=1$, $U_{ii}=1$, $z_i(i)=1$, and $U_{ij}\ne 0\Rightarrow z_i(j)=0$ for $i\ne j$, while $|A_i\cap B_j|\bmod 2=\langle\mathbf{1}_{A_i},\mathbf{1}_{B_j}\rangle$. Setting $h=p^e-1$ and $c_j=\mathrm{off}(p^e,r_j)+h$, Vandermonde's identity gives
+\Needspace{7\baselineskip}
+\subsection{Co-diagonal matrices}
+
+For an \(N\times N\) matrix over a commutative ring, its \emph{factorization rank} is the smallest \(d\) for which it factors through \(d\) columns. We use \emph{co-diagonal} for a matrix with zero diagonal and all off-diagonal entries nonzero, as in Grolmusz~\cite{Grolmusz2000EJC}.
+
+\begin{corollary}\label{cor:codiag}
+A co-diagonal matrix of order \(N\ge1\) and factorization rank \(d\) over \(\Z/2p^e\Z\), with \(p\) an odd prime and \(e\ge1\), satisfies
 \[
-\binom{|A_i\cap B_j|+c_j}{h}
-\;=\; \sum_{s=0}^{h}\sum_{\substack{T\subseteq[n]\\|T|=s}} \mathbf{1}_{T\subseteq A_i}\cdot\left(\binom{c_j}{h-s}\mathbf{1}_{T\subseteq B_j}\right)
+ (\log N)^2\le9\max\{d,L\}L,
+ \qquad L=\log(w+1),
 \]
-in $\F_p$, factoring $U$ through $W(n,h)=\sum_{s=0}^h\binom{n}{s}$ features. By Theorem~\ref{thm:master}(ii)--(iii), $K^k\le 2^n\Lambda_{\mathrm{sharp}}(W(n,h),a)$ and
+where \(w\) is as in Theorem~\ref{thm:mvf}\textup{(i)}. For fixed \(p^e\) and \(N\ge3\),
 \[
-(\lfloor\log_2 K\rfloor)^2 \;\le\; 10\max\!\bigl(n,\,\bits(W(n,h))\bigr)\,\bits(W(n,h)).
+ d=\Omega_{p^e}\!\left(\frac{(\log N)^2}{\log\log N}\right).
 \]
-Since $W(n,h)\le 2^n$ (so $\bits(W(n,h))\le n+1$) and $W(n,h)\le (n+1)^h\le 2^{h\bits(n+1)}$ (so $\bits(W(n,h))\le h\bits(n+1)+1$), the explicit bound follows.
+For fixed finite fields \(F,D\), every pair of \(N\times N\) matrices \(U,Z\) as in Theorem~\ref{thm:master} likewise satisfies
+\[
+ \max\{\rank_F U,\rank_D Z\}
+ =\Omega_{F,D}\!\left(\frac{(\log N)^2}{\log\log N}\right)
+ \qquad (N\ge3).
+\]
+\end{corollary}
+
+\begin{proof}
+A rank-\(d\) factorization of the co-diagonal matrix supplies two lists of vectors in dimension \(d\) forming an unrestricted matching family. Apply \eqref{eq:unrestricted}. For fixed \(p^e\) the width is polynomial in \(d\), so with \(X=\log N\) we have \(X^2\le C_{p^e}d\log(d+2)\) for \(d\ge1\). If \(d\ge X^2\) the asymptotic claim follows at once. Otherwise \(\log(d+2)\le2\log(X+2)\), giving \(d\ge X^2/(2C_{p^e}\log(X+2))\). For the two-field conclusion set \(d=\max\{\rank_F U,\rank_D Z\}\). In \eqref{eq:nine}, \(A\le d\log|D|\) and \(L\le\log(d+1)\), and the same inversion applies.
 \end{proof}
 
-\begin{proof}[Proof of Proposition~\ref{prop:flag-sharp}]
-\emph{Part (i).} Grading $J$ by $|T_i|$, the matrix $V$ is block lower-triangular (since $|T_i|<|T_j|$ precludes $T_j\subseteq T_i$), and each equal-cardinality diagonal block is the identity (by injectivity of $T$, $T_j\subseteq T_i$ with $|T_i|=|T_j|$ forces $i=j$). Thus $\det V=1$.
+A first lower bound for a co-diagonal matrix over \(\Z/m\Z\) follows just by counting rows. They are distinct and a rank-\(d\) factorization gives at most \(m^d\) choices, so \(d\ge\log_m N\). For the larger class of co-triangle matrices over \(\Z/6\Z\), Grolmusz's Ramsey reduction and an argument of Noga Alon give the rank lower bound \(\log N/(2\log\log N)-2\)~\cite[Theorems~5--6]{Grolmusz2000EJC}. For co-diagonal matrices and fixed \(m\), the matching-vector upper bound of~\cite{BDL2014,GGMT2026} yields \(d=\Omega_m(\log N\log\log N)\). Corollary~\ref{cor:codiag} improves the latter bound for \(m=2p^e\). For the matching-vector codes over these fixed moduli or canonical fixed \(pq\), as \(K\to\infty\) the same inversion gives \(d=\Omega_m((\log K)^2/\log\log K)\) in the block-length formula \(m^d\). Even at \(m=6\) there is a substantial gap between \eqref{eq:growing} and the construction of~\cite{Grolmusz2000}.
 
-\emph{Part (ii).} Letting $V$ be the incidence matrix on $\mathcal{L}_{n,h}$ and $w_T=\binom{c}{h-|T|}\in F$, the Vandermonde identity from the proof of Theorem~\ref{thm:sets} reads $M=V\operatorname{diag}(w)V^\top$. By Part~(i), both $V$ and $V^\top$ are invertible over $F$, so $\rank_F(M)=\rank_F(\operatorname{diag}(w))=|\{T\in\mathcal{L}_{n,h}:w_T\ne 0\}|$.
+\section{Two obstructions to local collision arguments}\label{sec:witness}
 
-\emph{Part (iii).} Put $h=p^e-1$; at $r=0$ we have $\mathrm{off}(p^e,0)=0$, so $\beta_{p,e,0}(x)=\binom{x+h}{h}\bmod p$. The upper bound $\le W(n,h)$ is established above. For the lower bound, note by induction on $k\in\{0,\dots,h\}$ that $\binom{h}{k}\not\equiv 0\pmod{p}$: the base $k=0$ is $1$, and for $k+1\le h<p^e$, Pascal's identity gives $\binom{h}{k}+\binom{h}{k+1}=\binom{p^e}{k+1}\equiv 0\pmod{p}$. Restricting to the principal submatrix indexed by $\mathcal{L}_{n,h}$ and applying Part~(ii) with $c=h$ gives rank $|\mathcal{L}_{n,h}|=W(n,h)$.
-\end{proof}
+The first example explains the single-residue hypothesis in the affine test of Theorem~\ref{thm:mvf}\textup{(ii)}. The second concerns a different way of using a collision, by reading integer counts at one of its participating labels.
 
-\begin{proof}[Proof of Corollary~\ref{cor:codiag}]
-A rank-$d$ factorization $M=UV^\top$ over $\Z/2p^e\Z$ yields an unrestricted modulo-$2p^e$ matching-vector family of size $N$ in $(\Z/2p^e\Z)^d$, so Theorem~\ref{thm:mvf}(i) gives the displayed finite inequality. Since all rows of $M$ are distinct, $N\le (2p^e)^d$. For fixed $p^e$ and $X=\log_2 N$, we have $X^2\le C_{p^e} d\log_2(2+d)$ whenever $d$ exceeds a constant depending on $p^e$; assuming $d\le X^2/(A\log_2(2+X))$ forces $\log_2(2+d)\le 2\log_2(2+X)$ for $A\ge 1$, giving $X^2\le (2C_{p^e}/A)X^2$, a contradiction for $A>2C_{p^e}$. Part~(ii) follows identically from Theorem~\ref{thm:master}(iii).
-\end{proof}
-
-\begin{remark}[Literature comparison and LDC/PIR scope]\label{rem:lit}
-Bhowmick--Dvir--Lovett~\cite{BDL2014} paired with bounded-torsion PFR~\cite{GGMT2024} gives $K\le 2^{O_m(d/\log d)}$ (and hence a superlinear bound $d=\Omega_m(\log N\cdot\log\log N)$ for co-diagonal matrices over $\Z/m\Z$); Theorems~\ref{thm:mvf} and~\ref{thm:sets} sharpen this to $2^{O_m(\sqrt{d\log d})}$ for every unrestricted modulus $m=2p^e$ and every modulus $m=p^e q$ with single or endpoint-factorized $q$-residues on the $p^e$-fibre, extending strictly beyond the $3$-restricted regime ($|\{0\}\cup S|\le 3$) of~\cite{AggarwalObremski2026,Saraogi2026}. For matching-vector codes over $\Z/2p^e\Z$ or canonical $\Z/pq\Z$~\cite{Efremenko2009,DGY2011}, encoding $K$ messages via dimension $d$ forces $d=\Omega_m((\log K)^2/\log\log K)$ (bounding matching-vector constructions rather than general unrestricted LDCs). For co-diagonal matrices over $\Z/6\Z$, Corollary~\ref{cor:codiag} quadratically improves Grolmusz's $\Omega(\log N)$ Ramsey lower bound~\cite[Theorems~5--6]{Grolmusz2000EJC}. A gap remains between $2^{O(\sqrt{d\log d})}$ and Grolmusz's lower bound $\exp(\Omega((\log d)^2/\log\log d))$.
-\end{remark}
-
-\section{Obstructions and Exact Finite Computations}\label{sec:witness}
-
-\begin{proof}[Proof of Proposition~\ref{prop:witness}]
-\emph{Part (i).} For $r_0=(1,1,1)$, $r_1=(1,2,2)$, $r_2=(1,1,2)$, $r_3=(1,2,1)$, we have $r_0+r_1=(2,3,3)=r_2+r_3$, so scaling by $m/3$ preserves $u_0+u_1=u_2+u_3$ in $(\Z/m\Z)^3$. Because $m/3\in\{4,5,10\}$ is coprime to $3$, we have $(m/3)^2\equiv 1\pmod{3}$, so each inner product $\langle u_i,u_j\rangle=(m/3)^2\langle r_i,r_j\rangle$ is divisible by $m/3$ and satisfies $\langle u_i,u_j\rangle\equiv\langle r_i,r_j\rangle\pmod{3}$. Computing the $4\times 4$ Gram matrix of $\{r_i\}$ modulo $3$ gives $0$ on the diagonal, $2$ on $\{0,1\}$ and $\{2,3\}$, and $1$ on all cross pairs, establishing~(i).
-
-\emph{Part (ii).} On ten regular labels $P_0,\dots,P_4,N_0,\dots,N_4$ numbered $0,\dots,9$, set
+\begin{proposition}\label{prop:witness}
+\leavevmode
+\begin{enumerate}
+\item For each \(m\in\{12,15,30\}\) there is a symmetric unrestricted matching-vector family of four labels in \((\Z/m\Z)^3\) with \(u_0+u_1=u_2+u_3\). Every inner product is divisible by \(m/3\). The two pairs \(\{0,1\},\{2,3\}\) have inner product \(2\bmod3\), and the four cross pairs have inner product \(1\bmod3\).
+\item There is a canonical family modulo \(6\) on twenty labels with binary marking matrix \(U\) and a \(0,1\) test table \(V\), where \(U_{ij}=\mathbf1_{\{M_{ij}=0\bmod2\}}\) and \(V_{ij}=\mathbf1_{\{M_{ij}=0\bmod3\}}\) for its inner-product table \(M\). The rows of \(V\) are independent over \(\F_2\). Ten distinct labels \(P_0,\ldots,P_4,N_0,\ldots,N_4\) satisfy \(U_{P_i,N_i}=U_{N_i,P_i}=1\) and
 \[
-U_0 \;=\; \begin{pmatrix} I_5 & I_5 \\ I_5 & I_5 \end{pmatrix},
-\qquad
-C \;=\; \begin{pmatrix} I_5 & J_5 - I_5 \\ J_5 - I_5 & I_5 \end{pmatrix}.
+ \sum_{i=0}^4 V_{P_i,j}=\sum_{i=0}^4 V_{N_i,j}\quad\text{in }\F_3
+ \quad\text{for every column }j.
 \]
-Every pair $(P_i,N_i)$ is mutually marked, and the column sums at $P_i$ are $1$ versus $4\equiv 1\pmod{3}$ (reversed at $N_i$). Define a $10\times 10$ binary matrix $W$ whose column $0$ is the indicator of $\{0,6,7,8,9\}$, columns $1\le j\le 4$ are the indicators of $\{j,5\}$, and columns $5\le j\le 9$ are the indicators of $\{j,0\}$. The nine weight-$2$ columns form a spanning tree on $\{0,\dots,9\}$ spanning the even-weight subspace over $\F_2$, and column $0$ completes an $\F_2$-basis, so $W$ is invertible over $\F_2$ while every column has equal positive and negative bit sums modulo $3$. Putting
+In the integers the two totals are \(1\) and \(4\) at each \(P_j\), and \(4\) and \(1\) at each \(N_j\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For part~\textup{(i)} take \(u_i=(m/3)r_i\), where
 \[
-U \;=\; \operatorname{diag}(U_0, I_{10}),
-\qquad
-V \;=\; \begin{pmatrix} C & W \\ W^{-1}(I_{10}+C) & I_{10} \end{pmatrix}
+ r_0=(1,1,1),\quad r_1=(1,2,2),\quad
+ r_2=(1,1,2),\quad r_3=(1,2,1).
 \]
-(lower-left block computed over $\F_2$ and read as $\{0,1\}$ bits) gives binary Schur complement $I_{10}$, so all $20$ rows of $V$ are linearly independent over $\F_2$, while $U\circ V=I_{20}$. The raw table $M_{ij}=3(1-U_{ij})+4(1-V_{ij})\bmod 6$ realizes a canonical $\{1,3,4\}$ family colliding on all $20$ columns, with exact counts $Q_4=185{,}070$ and $Q_5=4{,}068{,}090$.
+Already over the integers \(r_0+r_1=r_2+r_3=(2,3,3)\). Their Gram matrix modulo \(3\) has diagonal zero, value \(2\) on the two indicated pairs, and \(1\) on the cross pairs. Since \(m/3\) is coprime to \(3\), its square is \(1\bmod3\). Scaling therefore preserves these residues and makes every inner product divisible by \(m/3\). The diagonal vanishes modulo \(m\), and all four distinct labels take part in the two-sum collision. In particular, allowing both nonzero residues modulo \(3\) on this full divisibility clique defeats a terminal rule that would force every label to repeat.
+
+For part~\textup{(ii)} index the first ten labels in the order \(P_0,\ldots,P_4,N_0,\ldots,N_4\) by \(0,\ldots,9\). Let \(J_5\) be the all-ones matrix and put
+\[
+ U_0=\begin{pmatrix}I_5&I_5\\I_5&I_5\end{pmatrix},\qquad
+ C=\begin{pmatrix}I_5&J_5-I_5\\J_5-I_5&I_5\end{pmatrix}.
+\]
+Here \(U_0\) supplies both marks for each pair. In a \(P_i\) column of \(C\), the five \(P\)-rows contribute one \(1\) and the five \(N\)-rows contribute four. The counts are reversed in an \(N_i\) column.
+
+Define a \(10\times10\) binary matrix \(W\) by its column supports. Column \(0\) has support \(\{0,6,7,8,9\}\). Column \(j\) has support \(\{j,5\}\) for \(1\le j\le4\), and \(\{j,0\}\) for \(5\le j\le9\). The nine columns of weight two are the edges of a spanning tree and span the even-weight subspace over \(\F_2\). Column \(0\) has odd weight, so \(W\) is invertible. Every column of \(W\) has equal \(P\)- and \(N\)-totals modulo \(3\).
+
+Now set
+\[
+ U=\operatorname{diag}(U_0,I_{10}),\qquad
+ V=\begin{pmatrix}C&W\\ W^{-1}(I_{10}+C)&I_{10}\end{pmatrix},
+\]
+computing the lower-left block over \(\F_2\) and using its \(0,1\) representatives. The Schur complement of the lower-right block is \(C-WW^{-1}(I_{10}+C)=I_{10}\) in \(\F_2\), so the twenty rows are independent there. The top ten rows give the stated ternary collision across all twenty columns. Entrywise \(U_{ij}V_{ij}=\mathbf1_{\{i=j\}}\), and both diagonals equal \(1\). It follows that
+\(M_{ij}=3(1-U_{ij})+4(1-V_{ij})\bmod6\) has diagonal zero and off-diagonal entries in \(\{1,3,4\}\). Taking row vectors \(M_{i,*}\) and column vectors the standard basis realizes \(M\) as an inner-product table.
 \end{proof}
 
-\begin{table}[t]
+In part~\textup{(ii)} every participating pivot detects equality modulo three, yet its integer counts differ by three. To describe the accompanying counts precisely, let \(z_i=V_{i,*}\) over \(\F_3\), \(R=\supp U\), and let \(\mu(g)\) be the number of pairs \((i,j)\) with \((j,i)\in R\) and \(z_i-z_j=g\). Ordered addition of \(k\) such differences gives \(Q_k(z,R)=\mu^{*k}(0)\), where \(*\) is convolution on the additive group of rows. Table~\ref{tab:counts} records the values from the companion computations. For the twenty-label example these give \(Q_4=185{,}070\) and \(Q_5=4{,}068{,}090\).
+
+\begin{table}[htbp]
 \centering\small
-\caption{Exact normalized directed marked-difference counts across four canonical modulo-$6$ benchmark families, independently verified in Python and C++20.}
-\label{tab:counts}
+\caption{Normalized counts of directed marked collisions for four canonical modulo-\(6\) families. The labels in the first column identify the examples in the companion files.}\label{tab:counts}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
-Canonical family & $K$ & $Q_4 / K^4$ & $Q_5 / K^5$ \\
+Family & \(K\) & \(Q_4/K^4\) & \(Q_5/K^5\)\\
 \midrule
-Six-slot lift & $18$ & $1$ & $1$ \\
-Rooted tree & $10$ & $10{,}040 / 10^4$ & $101{,}000 / 10^5$ \\
-Tensor square & $9$ & $25{,}797 / 9^4$ & $601{,}519 / 9^5$ \\
-All five pairs mutually marked (Prop.~\ref{prop:witness}(ii)) & $20$ & $185{,}070 / 20^4$ & $4{,}068{,}090 / 20^5$ \\
+Six-slot lift & \(18\) & \(1\) & \(1\)\\
+Rooted tree & \(10\) & \(10{,}040/10^4\) & \(101{,}000/10^5\)\\
+Tensor square & \(9\) & \(25{,}797/9^4\) & \(601{,}519/9^5\)\\
+Proposition~\ref{prop:witness}\textup{(ii)} & \(20\) & \(185{,}070/20^4\) & \(4{,}068{,}090/20^5\)\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:counts} gives exact normalized directed counts across four structured canonical modulo-$6$ benchmarks (on the tensor square, $Q_4=25{,}797$ vs.\ $17{,}793$ mutually marked collisions). Independent Python and C++20 verifiers also agreed identically on all $10$ structured canonical fixtures, all $729$ directed $3$-label canonical tables, and $1{,}141{,}049$ composite-modulus checks across $14$ categories ($11{,}784$ Lucas indicator checks, $5{,}460$ cross-intersection checks, $126$ exact Boolean-cube ranks, $22{,}569$ integer box-feature expansions, $32{,}896$ integer-log grid checks, $2{,}193$ specialized constant checks, $19{,}628$ exact prime-flag entries, $2{,}786$ CRT residue checks, $16{,}384$ directed energy orders, $210$ basis-moment evaluations, $48$ obstruction and $48$ reverse-obstruction entries, $1{,}020{,}100$ projective entries, and $6{,}817$ merge-rank entries).
+\Needspace{7\baselineskip}
+\section{Formalization and computation}\label{sec:verif}
 
-\section{Formal Verification and Reproducibility}\label{sec:verif}
+The \href{https://github.com/zxcipo753/cross-char-dyadic-clique-merging/tree/5e08a02f9e1ce614e43a2e9bcc7fa8009da5a2e5}{version 1.0.1 archive} contains the Lean~4.35.0 proofs and the associated replay records. In the \href{https://github.com/zxcipo753/cross-char-dyadic-clique-merging/tree/5e08a02f9e1ce614e43a2e9bcc7fa8009da5a2e5/lean}{Lean sources}, \texttt{OrderedMerge}, \texttt{OrderedEnergy} and \texttt{ExactEnergy} develop the directed merge, triangular balance and the comparison \eqref{eq:energy} (declaration \texttt{Ordered.basisAll}). The same archive contains the prime-power and Boolean-cube rank factorizations, the affine covers, and the rounded integer-logarithm bounds with constants \(10\) and \(20\) (modulo six). The double-factorial moment estimate, the resulting constant \(9\) and its group variant, and the extensions to growing prime powers and endpoint factors at arbitrary \(e\) have their mathematical proofs in this paper.
 
-Every main theorem and obstruction witness is formalized in Lean~4.35.0 against Mathlib with zero \texttt{sorry}, \texttt{admit}, custom \texttt{axiom}, or \texttt{native\_decide} declarations, depending solely on the standard kernel axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), and every compiled module has been replayed with \texttt{leanchecker} (exit code $0$ across all $26$ modules---$25$ proof modules plus the umbrella audit module \texttt{CrossChar}---and $77$ audited declarations in the cross-characteristic bundle, plus all $11$ companion canonical modulo-$6$ and $20$-label witness modules). Table~\ref{tab:lean} summarizes the module map. Corollary~\ref{cor:codiag}'s asymptotic inversion follows directly from the kernel-verified finite inequality \texttt{coDiagonalLog}.
-
-\begin{table}[t]
-\centering
-\caption{Lean~4.35.0 formalization and \texttt{leanchecker} replay map ($26$ modules including umbrella \texttt{CrossChar}, $77$ audited declarations; standard kernel axioms only; zero \texttt{sorry} or custom axioms).}
-\label{tab:lean}
-\small
-\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{5.7cm} @{}}
-\toprule
-Paper result & Lean modules & Key declarations \\
-\midrule
-Lemmas~\ref{lem:diag}, \ref{lem:merge}, \ref{lem:terminal}, Thm.~\ref{thm:master} & \texttt{FifthRank}, \texttt{SixthCube}, \texttt{SixthMerge}, \texttt{SixthTerminal}, \texttt{SixthMoment}, \texttt{SixthFlags}, \texttt{DyadicChoice}, \texttt{Master}, \texttt{SharpSupport}, \texttt{OrderedMerge}, \texttt{OrderedEnergy}, \texttt{ExactEnergy}, \texttt{SharpLog}, \texttt{LogTen}, \texttt{GroupSharp}, \texttt{Extensions} & \texttt{fibreRank}, \texttt{Ordered.merge}, \texttt{Ordered.balance}, \texttt{Ordered.basisAll}, \texttt{Ordered.matrixEnergy}, \texttt{Ordered.matrixSize}, \texttt{capLog10}, \texttt{matrixLog10}, \texttt{twoFiniteLog}, \texttt{sumsetGrowth}, \texttt{templateSize}, \texttt{subgroupLog} \\
-\addlinespace
-Lemma~\ref{lem:box}, Thm.~\ref{thm:mvf} & \texttt{PrimeVectors}, \texttt{AffineCover}, \texttt{BoxFeatures}, \texttt{PrimePowers}, \texttt{Consequences}, \texttt{Extensions} & \texttt{boxExpansion}, \texttt{boxFlagRank}, \texttt{pqLog}, \texttt{twoPrimeLog}, \texttt{sixExplicit}, \texttt{twoPrimePowerLog}, \texttt{twistedPrimeSize}, \texttt{affineFlagRank}, \texttt{linearCoverSize}, \texttt{crtCrossLog} \\
-\addlinespace
-Lemma~\ref{lem:lucas}, Thm.~\ref{thm:sets}, Prop.~\ref{prop:flag-sharp} & \texttt{SetAlgebra}, \texttt{SetSystems}, \texttt{ExactFlags}, \texttt{Consequences} & \texttt{choosePeriodic}, \texttt{lucasIndicator}, \texttt{vandermondeFeatures}, \texttt{setFlagRank}, \texttt{setSystemExplicit}, \texttt{incidenceDet}, \texttt{shiftedLayerRank}, \texttt{fullBooleanRank} \\
-\addlinespace
-Cor.~\ref{cor:codiag}, Prop.~\ref{prop:witness} & \texttt{Consequences}, \texttt{Witnesses}, \texttt{SixthWitness} & \texttt{coDiagonalLog}, \texttt{Witness.twelve}, \texttt{Witness.fifteen}, \texttt{Witness.thirty}, \texttt{MVSixth.Witness.independent} \\
-\bottomrule
-\end{tabular}
-\end{table}
+The \href{https://github.com/zxcipo753/cross-char-dyadic-clique-merging/tree/5e08a02f9e1ce614e43a2e9bcc7fa8009da5a2e5/companion-mod6}{modulo-six companion} contains the Lean declarations for the structural properties in Proposition~\ref{prop:witness}\textup{(ii)}, including the ternary collision, the integer pivot totals and binary independence. The exact numerical counts in Table~\ref{tab:counts} come from the archived Python and C++ computations.
 
 \section*{Author contributions and use of AI}
 
-Qian Peng and Peiwei Wu conceived the research program, posed the cross-characteristic matching-vector and restricted intersection problem, directed the proof strategy, and take full responsibility for the mathematical content of the paper. AI assistants (Codex and Antigravity) contributed substantially to proof exploration, verification scripting, Lean~4 formalization, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, posed the cross-characteristic matching-vector and restricted intersection problem, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, Lean~4 formalization, and manuscript drafting.
 
-\begin{thebibliography}{11}
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+
+\bibitem{ADLOS2025}
+D.~Aggarwal, P.~Dutta, Z.~Li, M.~Obremski, and S.~Saraogi.
+Improved lower bounds for \(3\)-query matching vector codes.
+In \emph{16th Innovations in Theoretical Computer Science Conference (ITCS 2025)}, LIPIcs \textbf{325} (2025), 2:1--2:19. \doi{10.4230/LIPIcs.ITCS.2025.2}.
 
 \bibitem{AggarwalObremski2026}
-D.~Aggarwal and M.~Obremski,
-\emph{Improved bounds for $3$-restricted matching vector families},
-Electronic Colloquium on Computational Complexity (ECCC), Report TR26-141, 2026.
+D.~Aggarwal and M.~Obremski.
+Subexponential upper bounds for \(3\)-restricted matching vector families.
+\emph{Electronic Colloquium on Computational Complexity}, report TR26-141, revision~2 (2026). \href{https://eccc.weizmann.ac.il/report/2026/141/}{ECCC report}.
 
 \bibitem{BabaiFrankl1992}
-L.~Babai and P.~Frankl,
-\emph{Linear Algebra Methods in Combinatorics (with Applications to Geometry and Computer Science)},
-Department of Computer Science, University of Chicago, preliminary version~2, 1992.
+L.~Babai and P.~Frankl.
+\emph{Linear Algebra Methods in Combinatorics, with Applications to Geometry and Computer Science}.
+Preliminary version~2, University of Chicago, September 1992.
+
+\bibitem{BFKS2001}
+L.~Babai, P.~Frankl, S.~Kutin, and D.~\v{S}tefankovi\v{c}.
+Set systems with restricted intersections modulo prime powers.
+\emph{Journal of Combinatorial Theory, Series A} \textbf{95} (2001), no.~1, 39--73. \doi{10.1006/jcta.2000.3149}.
 
 \bibitem{BBR1994}
-D.~A.~M. Barrington, R.~Beigel, and S.~Rudich,
-\emph{Representing Boolean functions as polynomials modulo composite numbers},
-Computational Complexity \textbf{4} (1994), 367--382.
+D.~A.~M. Barrington, R.~Beigel, and S.~Rudich.
+Representing Boolean functions as polynomials modulo composite numbers.
+\emph{Computational Complexity} \textbf{4} (1994), 367--382. \doi{10.1007/BF01263424}.
 
 \bibitem{BDL2014}
-A.~Bhowmick, Z.~Dvir, and S.~Lovett,
-\emph{New bounds for matching vector families},
-SIAM Journal on Computing \textbf{43} (2014), no.~4, 1528--1544. (Also arXiv:1204.1367.)
+A.~Bhowmick, Z.~Dvir, and S.~Lovett.
+New bounds for matching vector families.
+\emph{SIAM Journal on Computing} \textbf{43} (2014), no.~5, 1654--1683. \doi{10.1137/130932296}. Preprint \href{https://arxiv.org/abs/1204.1367}{arXiv:1204.1367}.
+
+\bibitem{DvirGopi2015}
+Z.~Dvir and S.~Gopi.
+\(2\)-server PIR with subpolynomial communication.
+\emph{Journal of the ACM} \textbf{63} (2016), no.~4, Art.~39. \doi{10.1145/2968443}.
+Preliminary version in \emph{STOC 2015}, 577--584. \doi{10.1145/2746539.2746546}.
 
 \bibitem{DGY2011}
-Z.~Dvir, P.~Gopalan, and S.~Yekhanin,
-\emph{Matching vector codes},
-SIAM Journal on Computing \textbf{40} (2011), no.~4, 1154--1178.
+Z.~Dvir, P.~Gopalan, and S.~Yekhanin.
+Matching vector codes.
+\emph{SIAM Journal on Computing} \textbf{40} (2011), no.~4, 1154--1178. \doi{10.1137/100804322}.
 
 \bibitem{Efremenko2009}
-K.~Efremenko,
-\emph{$3$-query locally decodable codes of subexponential length},
-SIAM Journal on Computing \textbf{41} (2012), no.~6, 1694--1703. (Preliminary version in STOC 2009.)
+K.~Efremenko.
+\(3\)-query locally decodable codes of subexponential length.
+\emph{SIAM Journal on Computing} \textbf{41} (2012), no.~6, 1694--1703. \doi{10.1137/090772721}.
+Preliminary version in \emph{STOC 2009}, 39--44. \href{https://www.cs.cmu.edu/~odonnell/hits09/efremenko-subexponential-ldcs.pdf}{Preprint}.
 
 \bibitem{FranklWilson1981}
-P.~Frankl and R.~M.~Wilson,
-\emph{Intersection theorems with geometric consequences},
-Combinatorica \textbf{1} (1981), no.~4, 357--368.
+P.~Frankl and R.~M.~Wilson.
+Intersection theorems with geometric consequences.
+\emph{Combinatorica} \textbf{1} (1981), no.~4, 357--368. \doi{10.1007/BF02579457}.
 
-\bibitem{GGMT2024}
-W.~T.~Gowers, B.~Green, F.~Manners, and T.~Tao,
-\emph{Marton's conjecture in abelian groups with bounded torsion},
-arXiv:2404.02244, 2024.
+\bibitem{GRW2017}
+A.~Golovnev, O.~Regev, and O.~Weinstein.
+The minrank of random graphs.
+In \emph{Approximation, Randomization, and Combinatorial Optimization. Algorithms and Techniques (APPROX/RANDOM 2017)}, LIPIcs \textbf{81} (2017), 46:1--46:13. \doi{10.4230/LIPIcs.APPROX-RANDOM.2017.46}.
+
+\bibitem{GGMT2026}
+W.~T.~Gowers, B.~Green, F.~Manners, and T.~Tao.
+Marton's conjecture in abelian groups with bounded torsion.
+\emph{Annales de la Facult\'e des sciences de Toulouse. Math\'ematiques}, s\'erie~6, \textbf{35} (2026), no.~1, 1--33. \doi{10.5802/afst.1839}.
 
 \bibitem{Grolmusz2000}
-V.~Grolmusz,
-\emph{Superpolynomial size set-systems with restricted intersections mod $6$ and explicit Ramsey graphs},
-Combinatorica \textbf{20} (2000), no.~1, 71--86.
+V.~Grolmusz.
+Superpolynomial size set-systems with restricted intersections mod \(6\) and explicit Ramsey graphs.
+\emph{Combinatorica} \textbf{20} (2000), no.~1, 71--86. \doi{10.1007/s004930070032}.
 
 \bibitem{Grolmusz2000EJC}
-V.~Grolmusz,
-\emph{Low rank co-diagonal matrices and Ramsey graphs},
-Electronic Journal of Combinatorics \textbf{7} (2000), Research Paper R15, 7~pp.
+V.~Grolmusz.
+Low rank co-diagonal matrices and Ramsey graphs.
+\emph{Electronic Journal of Combinatorics} \textbf{7} (2000), no.~1, R15. \doi{10.37236/1493}.
 
 \bibitem{Saraogi2026}
-S.~Saraogi,
-\emph{Improved subexponential upper bounds for $3$-restricted matching vector families},
-arXiv:2608.27859, 2026.
+S.~Saraogi.
+Improved subexponential upper bounds for \(3\)-restricted matching vector families.
+\href{https://arxiv.org/abs/2608.27859}{arXiv:2608.27859} (2026).
 
 \end{thebibliography}
-
 \end{document}
