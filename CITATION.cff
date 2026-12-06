@@ -11,8 +11,12 @@ authors:
   - family-names: Wu
     given-names: Peiwei
     orcid: "https://orcid.org/0009-0008-3096-1669"
-doi: "10.5281/zenodo.24890635"
 repository-code: "https://github.com/zxcipo753/cross-char-dyadic-clique-merging"
+contact:
+  - family-names: Peng
+    given-names: Qian
+    email: "qianpeng@student.unimelb.edu.au"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
 license:
   - CC-BY-4.0
   - MIT

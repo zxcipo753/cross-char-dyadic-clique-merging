@@ -4,7 +4,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-base = Path(__file__).resolve().parents[2]
+generator = Path(__file__).with_name("cases.py")
 
 def emit(name, n, table):
     print(name, n, len(table), *("".join(map(str, row)) for row in table))
@@ -25,7 +25,7 @@ def inverse(matrix):
     return [[x >> (j+n) & 1 for j in range(n)] for x in rows]
 
 def tests():
-    lines = subprocess.check_output([sys.executable, "-B", str(base/"round5/src/cases.py")], text=True)
+    lines = subprocess.check_output([sys.executable, "-B", str(generator)], text=True)
     selected = {"exact3","sixSlotBase3","hereditaryDigit","oneClass8"}
     for line in lines.splitlines():
         name,n,w,*rows = line.split()

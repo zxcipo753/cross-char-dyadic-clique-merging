@@ -1,11 +1,12 @@
 """Validate the support bounds and fingerprint the two independent outputs."""
 from pathlib import Path
+import sys
 import hashlib
 import math
 from collections import defaultdict
 
 root = Path(__file__).resolve().parents[1]
-work = root / ".work"
+work = Path(sys.argv[1]) if len(sys.argv) > 1 else root / ".work"
 
 def binary_rank(matrix):
     pivots = {}

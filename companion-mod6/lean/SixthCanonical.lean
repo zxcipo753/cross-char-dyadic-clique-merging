@@ -25,9 +25,6 @@ theorem rankSize {I F D : Type*} [Fintype I] [Field F] [Field D] [Fintype D]
   have size := capacity g k _ hi (tr.trans upper)
   simpa only [Fintype.card_fun,Fintype.card_fin] using size
 
-def inner6 {I : Type*} {d : ℕ} (u v : I → Fin d → ZMod 6) (i j : I) : ZMod 6 :=
-  ∑ l,u i l*v j l
-
 def test3 {I : Type*} {d : ℕ} (u v : I → Fin d → ZMod 6) (i j : I) : B₃ :=
   1-red3 (inner6 u v i j)
 

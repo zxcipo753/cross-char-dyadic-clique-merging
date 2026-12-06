@@ -1,0 +1,12 @@
+structured: 10 raw tables, 65 identical result rows, 20 moment comparisons, 34 merge inequalities.
+SHA-256 of independently matched rows: 5b5498c6253603bdde7c6c7b6ead9ca2f10036d46eabe7dd1905acfdd4f42f5c
+all three-label tables: 729 raw tables, 4374 identical result rows, 1458 moment comparisons, 2187 merge inequalities.
+SHA-256 of independently matched rows: 6a7391b9090daca3338a53ce346d5f63ff506b209adf317abd50b109fcf73636
+Both programs also checked the ten simultaneous pivot totals, ternary equality on all columns and full binary rank of the 20-label witness.
+Four-label normalization and five-label obstruction passed.
+Eight-leaf terminal counterexample over Z/6 passed.
+Direct and dyadic inequalities, crossing points, and small dimensions passed.
+sixSlotBase3  K=18  Q4=104,976  Q5=1,889,568
+rootedTree    K=10  Q4=10,040  Q5=101,000
+allFive       K=20  Q4=185,070  Q5=4,068,090
+tensorSquare  K= 9  Q4=25,797  Q5=601,519

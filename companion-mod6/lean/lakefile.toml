@@ -1,0 +1,12 @@
+name = "ModSix"
+version = "1.1.0"
+defaultTargets = ["SixthAudit"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "SixthAudit"
+roots = ["FifthCRT", "FifthClass", "FifthCount", "FifthEnergy", "FifthIntrinsic", "FifthLocal", "FifthRank", "FifthRepeat", "FifthTheorem", "Fourth", "ModSixData", "SixthAudit", "SixthCanonical", "SixthConsequences", "SixthCube", "SixthFlags", "SixthIntrinsic", "SixthMerge", "SixthMoment", "SixthSize", "SixthTerminal", "SixthWitness", "WitnessTable", "WitnessInverse"]

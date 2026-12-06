@@ -1,8 +1,8 @@
 // Scalar ternary coordinates. Clique words are generated directly; the terminal
 // count uses only clique sizes and multinomial coefficients modulo three.
-#define main previous_order_counter_main
-#include "../../round5/src/orders.cpp"
-#undef main
+#define MOD6_ORDER_HELPERS_ONLY
+#include "orders.cpp"
+#undef MOD6_ORDER_HELPERS_ONLY
 #include <algorithm>
 #include <bit>
 #include <cstdint>
