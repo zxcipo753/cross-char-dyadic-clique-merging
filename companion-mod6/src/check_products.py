@@ -49,7 +49,7 @@ def field_rank(matrix, p):
     return rank
 
 
-def check_cyclic_fibres(p, e, q):
+def check_cyclic_fibres(p, e, q, repeated_projections=False):
     P = p**e
     n = 5
     labels = range(n)
@@ -57,17 +57,20 @@ def check_cyclic_fibres(p, e, q):
     a = [units[i % len(units)] for i in labels]
     c = [1+i % (q-1) for i in labels]
     # Realize the asymmetric CRT table by its rows and the coordinate columns.
-    mark = [[int(i <= j or (i+j) % 2 == 0) for j in labels] for i in labels]
+    group = [i//2 if repeated_projections else i for i in labels]
+    mark = [[int(i == j or (group[i] != group[j] and (i <= j or (i+j) % 2 == 0)))
+             for j in labels] for i in labels]
     table = []
     for i in labels:
         row = []
         for j in labels:
             r = 0 if mark[i][j] else 1
-            t = 0 if i == j else a[i]*c[j] % q
+            t = 0 if group[i] == group[j] else a[i]*c[j] % q
             row.append(next(x for x in range(P*q) if x % P == r and x % q == t))
         table.append(row)
     assert all((table[i][j] == 0) == (i == j) for i in labels for j in labels)
     normalized = [[pow(a[i], -1, q)*x % q for x in table[i]] for i in labels]
+    assert len({tuple(row) for row in normalized}) == len(set(group))
     s = P-1
     width = 1+comb(n+p-2, p-1) if e == 1 else comb(n+s, s)
     assert field_rank(mark, p) <= width
@@ -103,8 +106,8 @@ def check_small_uniform_constant():
         v = min(Fraction(256*d, j)+j*(bits_scaled(w+1)+1) for j in range(1, 17))
         ratios.append((v*v/(256*d*bits_scaled(d+1)), d))
     bound, worst = max(ratios)
-    assert worst == 13 and bound < Fraction(773, 100) < Fraction(63, 8)
-    print(f"Small-dimension rational maximum {bound} at d={worst}.")
+    assert (bound, worst) == (Fraction(25030009, 3241472), 13)
+    print(f"Integer-order rational maximum {bound} at d={worst}.")
 
 
 def check_finite_gain():
@@ -124,9 +127,11 @@ if __name__ == '__main__':
     for prime, exponent in ((2, 1), (2, 2), (3, 1), (3, 2), (5, 1)):
         check_binomial_features(prime, exponent)
     for parameters in ((3, 1, 2), (3, 2, 2), (2, 1, 5), (5, 1, 6), (3, 1, 4), (2, 2, 9)):
-        check_cyclic_fibres(*parameters)
+        for repeated in (False, True):
+            check_cyclic_fibres(*parameters, repeated_projections=repeated)
     residues = {x for x in range(30) if x % 5 or x % 3 == 1}
     assert len(residues) == 26 and {x for x in residues if x % 5 == 0} == {10, 25}
-    print("Product degrees, asymmetric sum fibres, cyclic tests, and the 26 residues passed.")
+    print("Five prime-power degree checks, twelve directed cyclic fixtures (including repeated "
+          "projections and nonunit endpoints), and the 26 residues passed.")
     check_small_uniform_constant()
     check_finite_gain()

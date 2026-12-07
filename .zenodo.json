@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-07",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -16,7 +16,7 @@
       "affiliations": []
     }
   ],
-  "description": "<p>Dyadic interleaving bounds each labelled additive energy of the test rows by the energy of the coordinate vectors, with equality at rank one for power-of-two orders. Counting distinct-label ordered cliques gives a size bound at every positive integer order for abelian-group tests with the original directed rank.</p><p>Writing A = log<sub>2</sub>|H| and L = log<sub>2</sub>(h+1), the square of the base-two logarithm of the family size is at most both (9/2) max{A,L} L and 4AL + L<sup>2</sup>. The additive bound lowers the unrestricted modulo-six estimate to 8d log<sub>2</sub>(d+1) in every positive dimension. Counting products of zero-residue tests in the original coordinates bounds the leading coefficient by 3(P−1) for each fixed odd prime power P at modulus 2P, including a coefficient of six at modulus six. A finite-order estimate improves the uniform modulo-six coefficient to 63/8. The same asymptotic estimate applies to the restricted set pairs. For endpoint-factorized residues with a cyclic test group of order Q coprime to P, the leading coefficient is at most 3(P−1) log<sub>2</sub> Q, including composite Q. The shifted dyadic scalar inequality has coefficient nine. Further results treat twice an odd prime power, endpoint-factorized residues and restricted intersections on the Boolean cube.</p>",
+  "description": "<p>For unrestricted matching-vector families modulo six, the square of the base-two logarithm of the family size is at most (4 + o(1))d log<sub>2</sub> d, and at most (723/100)d log<sub>2</sub>(d+1) in every positive dimension. Products of incoming and outgoing tests at the same interleaved position give an upper bound with leading coefficient 2(P−1) at modulus 2P for each fixed odd prime power P and for the corresponding restricted set pairs. With endpoint-factorized residues and a cyclic test group of fixed order Q coprime to P, the coefficient is 2(P−1) log<sub>2</sub> Q, including composite Q.</p><p>Dyadic interleaving also bounds each labelled additive energy of the test rows by the corresponding energy of coordinate vectors times a rank factor, with equality at rank one for power-of-two orders. Counting the possible last labels of a clique gives a size bound at every positive integer order for affine images in abelian groups.</p>",
   "keywords": [
     "Matching-vector families",
     "Additive energy",
